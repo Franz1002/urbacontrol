@@ -1,0 +1,70 @@
+Listado de rutas de carpetas
+El n£mero de serie del volumen es 220D-77CE
+C:.
+|   .htaccess
+|   database.sql
+|   estructura.txt
+|   index.php
+|   LEEME.md
+|   setup.php
+|   
++---app
+|   +---controllers
+|   |       ActivosController.php
+|   |       AuthController.php
+|   |       BuscarController.php
+|   |       DashboardController.php
+|   |       HistorialController.php
+|   |       RegistroController.php
+|   |       ReportesController.php
+|   |       UsuariosController.php
+|   |       ViviendasController.php
+|   |       
+|   +---core
+|   |       Auth.php
+|   |       Controller.php
+|   |       Model.php
+|   |       Router.php
+|   |       
+|   +---models
+|   |       IngresoPie.php
+|   |       IngresoTaxi.php
+|   |       Usuario.php
+|   |       Vivienda.php
+|   |       
+|   \---views
+|       |   activos.php
+|       |   buscar.php
+|       |   dashboard.php
+|       |   historial.php
+|       |   registro.php
+|       |   reportes.php
+|       |   usuarios.php
+|       |   viviendas.php
+|       |   
+|       \---layouts
+|               login.php
+|               main.php
+|               
++---assets
+|   +---css
+|   |       app.css
+|   |       
+|   +---fonts
+|   |       ibm-plex-mono-v20-latin-500.woff2
+|   |       ibm-plex-mono-v20-latin-600.woff2
+|   |       ibm-plex-mono-v20-latin-regular.woff2
+|   |       ibm-plex-sans-v23-latin-300.woff2
+|   |       ibm-plex-sans-v23-latin-500.woff2
+|   |       ibm-plex-sans-v23-latin-600.woff2
+|   |       ibm-plex-sans-v23-latin-italic.woff2
+|   |       ibm-plex-sans-v23-latin-regular.woff2
+|   |       
+|   \---js
+|           app.js
+|           autocomplete.js
+|           reportes.js
+|           
+\---includes
+        config.php
+        
