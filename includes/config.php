@@ -9,5 +9,7 @@ define('APP_URL',    'http://192.168.100.4/urbacontrol');
 define('URB_NOMBRE', 'OTB SIDUMSS NORTE PLAN A');
 define('URB_CIUDAD', 'Cochabamba — Zona Puntiti, Bolivia');
 date_default_timezone_set('America/La_Paz');
-ini_set('display_errors', 1);
+ini_set('display_errors', 0);
 error_reporting(E_ALL);
+ini_set('log_errors', 1);
+ini_set('error_log', __DIR__ . '/../logs/php-error.log');
