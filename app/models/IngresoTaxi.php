@@ -2,9 +2,15 @@
 class IngresoTaxi extends Model {
     public function create(array $d, int $uid): int {
         return $this->execute(
-            'INSERT INTO ingresos_taxi (numero_casa,placa,color,nombre_conductor,cedula,motivo,observaciones,registrado_por) VALUES (?,?,?,?,?,?,?,?)',
-            [$d['numero_casa'], strtoupper($d['placa']), $d['color'], $d['nombre_conductor'], $d['cedula'], $d['motivo'], $d['observaciones']??'', $uid]
+            'INSERT INTO ingresos_taxi (numero_casa,placa,color,nombre_conductor,cedula,empresa,motivo,observaciones,registrado_por) VALUES (?,?,?,?,?,?,?,?,?)',
+            [$d['numero_casa'], !empty($d['placa'])?strtoupper($d['placa']):null, $d['color']?:null, $d['nombre_conductor']?:null, $d['cedula']?:null, $d['empresa']?:null, $d['motivo']?:null, $d['observaciones']??'', $uid]
         );
+    }
+    public function actualizarDatos(int $id, array $d): bool {
+        return $this->run(
+            'UPDATE ingresos_taxi SET placa=?,color=?,nombre_conductor=?,cedula=?,empresa=?,motivo=? WHERE id=?',
+            [!empty($d['placa'])?strtoupper($d['placa']):null, $d['color']?:null, $d['nombre_conductor']?:null, $d['cedula']?:null, $d['empresa']?:null, $d['motivo']?:null, $id]
+        ) > 0;
     }
     public function registrarSalida(int $id): bool {
         return $this->run('UPDATE ingresos_taxi SET hora_salida=NOW(),activo=0 WHERE id=? AND activo=1', [$id]) > 0;
@@ -12,16 +18,25 @@ class IngresoTaxi extends Model {
     public function getActivos(): array {
         return $this->query(
             "SELECT 'taxi' AS tipo,t.id,t.numero_casa AS casa,t.nombre_conductor AS nombre,
-                    t.cedula AS ci,t.placa,t.color,t.motivo,t.hora_ingreso,u.nombre AS guardia
+                    t.cedula AS ci,t.placa,t.color,t.empresa,t.motivo,t.hora_ingreso,u.nombre AS guardia
              FROM ingresos_taxi t LEFT JOIN usuarios u ON t.registrado_por=u.id
              WHERE t.activo=1 ORDER BY t.hora_ingreso"
         );
     }
     public function buscarPlaca(string $placa): array {
         return $this->query(
-            "SELECT placa,color,nombre_conductor,cedula FROM ingresos_taxi WHERE placa LIKE ?
+            "SELECT placa,color,nombre_conductor,cedula,
+                    (SELECT t2.empresa FROM ingresos_taxi t2 WHERE t2.placa=t.placa AND t2.empresa IS NOT NULL AND t2.empresa<>'' ORDER BY t2.hora_ingreso DESC LIMIT 1) AS empresa
+             FROM ingresos_taxi t WHERE placa LIKE ?
              GROUP BY placa,color,nombre_conductor,cedula ORDER BY MAX(hora_ingreso) DESC LIMIT 8",
             ["%$placa%"]
+        );
+    }
+    public function buscarEmpresas(string $q): array {
+        return $this->query(
+            "SELECT empresa FROM ingresos_taxi WHERE empresa IS NOT NULL AND empresa<>'' AND empresa LIKE ?
+             GROUP BY empresa ORDER BY MAX(hora_ingreso) DESC LIMIT 8",
+            ["%$q%"]
         );
     }
     public function filtrar(array $f): array {
@@ -35,7 +50,7 @@ class IngresoTaxi extends Model {
         if (!empty($f['hasta']))  { $w[]='DATE(t.hora_ingreso)<=?';   $p[]=$f['hasta']; }
         return $this->query(
             "SELECT 'taxi' AS tipo,t.id,t.numero_casa AS casa,t.nombre_conductor AS nombre,
-                    t.cedula AS ci,t.placa,t.color,t.motivo,t.observaciones,
+                    t.cedula AS ci,t.placa,t.color,t.empresa,t.motivo,t.observaciones,
                     t.hora_ingreso,t.hora_salida,t.activo,u.nombre AS guardia
              FROM ingresos_taxi t LEFT JOIN usuarios u ON t.registrado_por=u.id
              WHERE ".implode(' AND ',$w)." ORDER BY t.hora_ingreso DESC LIMIT 1000", $p

@@ -13,25 +13,100 @@
         $esTaxi=$r['tipo']==='taxi';
         $mins=(int)floor((time()-strtotime($r['hora_ingreso']))/60);
         $tStr=$mins<60?"{$mins}m":floor($mins/60).'h '.($mins%60).'m';
-        $motivo=$esTaxi?($r['motivo']==='dejar_pasajero'?'Dejar pasajero':'Recoger pasajero'):($r['motivo']??'—');
+        $motivoMap=['dejar_pasajero'=>'Dejar pasajero','recoger_pasajero'=>'Recoger pasajero','moto_delivery'=>'Moto delivery','auto_delivery'=>'Auto delivery','repartidor_pedido'=>'Repartidor de pedido','entrega_encomienda'=>'Entrega de encomienda'];
+        $motivo=$esTaxi?($motivoMap[$r['motivo']]??'—'):($r['motivo']??'—');
+        $incompleto=$esTaxi&&(empty($r['placa'])||empty($r['nombre'])||empty($r['ci'])||empty($r['motivo']));
       ?>
         <tr>
           <td><?= $esTaxi?'<span class="badge ba"><span class="bdot"></span>Taxi</span>':'<span class="badge bb"><span class="bdot"></span>A pie</span>' ?></td>
           <td><strong><?= htmlspecialchars($r['casa']) ?></strong></td>
-          <td><?= htmlspecialchars($r['nombre']) ?></td>
+          <td><?= htmlspecialchars($r['nombre']?:'—') ?><?php if($incompleto): ?> <span class="badge bg" style="color:var(--amber);border-color:var(--amber-b)">⚠ Incompleto</span><?php endif; ?></td>
           <td class="mono tsm"><?= htmlspecialchars($esTaxi?($r['placa']??'—'):($r['ci']??'—')) ?></td>
           <td class="muted tsm"><?= htmlspecialchars($motivo) ?></td>
           <td class="mono tsm"><?= date('H:i',strtotime($r['hora_ingreso'])) ?></td>
           <td><span class="badge bg"><?= $tStr ?></span></td>
           <td class="muted tsm"><?= htmlspecialchars($r['guardia']??'—') ?></td>
-          <td><form method="POST" action="<?= APP_URL ?>/activos/salida">
-            <input type="hidden" name="id" value="<?= $r['id'] ?>">
-            <input type="hidden" name="tipo" value="<?= $r['tipo'] ?>">
-            <button type="submit" class="btn btn-green btn-sm">✓ Registrar salida</button>
-          </form></td>
+          <td style="display:flex;gap:6px;flex-wrap:wrap">
+            <?php if($esTaxi): ?>
+            <button type="button" class="btn btn-sm" onclick='abrirEditarTaxi(<?= json_encode([
+              "id"=>$r["id"],"placa"=>$r["placa"],"color"=>$r["color"]??"","nombre"=>$r["nombre"],
+              "ci"=>$r["ci"],"empresa"=>$r["empresa"]??"","motivo"=>$r["motivo"]
+            ]) ?>)'>✎ Completar</button>
+            <?php endif; ?>
+            <form method="POST" action="<?= APP_URL ?>/activos/salida">
+              <input type="hidden" name="id" value="<?= $r['id'] ?>">
+              <input type="hidden" name="tipo" value="<?= $r['tipo'] ?>">
+              <button type="submit" class="btn btn-green btn-sm">✓ Registrar salida</button>
+            </form>
+          </td>
         </tr>
       <?php endforeach; endif; ?>
     </tbody>
   </table></div></div>
 </div>
-<script>setTimeout(()=>window.location.reload(),120000);</script>
+
+<!-- Modal completar datos de taxi -->
+<div class="modal-overlay" id="modal-edit-taxi" style="display:none">
+  <div class="modal-box">
+    <div class="modal-head">
+      <span class="modal-title">Completar datos del taxi</span>
+      <button class="modal-close" onclick="closeModal('modal-edit-taxi')">✕</button>
+    </div>
+    <div class="modal-body">
+      <form method="POST" action="<?= APP_URL ?>/activos/editar-taxi">
+        <input type="hidden" name="id" id="et-id">
+        <div class="g2">
+          <div class="field"><label>Placa</label><input name="placa" id="et-placa" placeholder="Escribe la placa..." oninput="this.value=this.value.toUpperCase()"></div>
+          <div class="field"><label>Color</label><input name="color" id="et-color" placeholder="Ej: Blanco" oninput="capitalizar(this)"></div>
+        </div>
+        <div class="g2">
+          <div class="field"><label>Nombre del conductor</label><input name="nombre_conductor" id="et-nombre" placeholder="Nombre y apellidos" oninput="capitalizar(this)"></div>
+          <div class="field"><label>Cédula de identidad</label><input name="cedula" id="et-cedula" placeholder="7845123"></div>
+        </div>
+        <div class="g2">
+          <div class="field"><label>Empresa / Radio móvil</label><input name="empresa" id="et-empresa" placeholder="Ej: Dorada, Panamericana..." oninput="capitalizar(this)"></div>
+          <div class="field"><label>Motivo</label>
+            <select name="motivo" id="et-motivo">
+              <option value="">— Seleccionar —</option>
+              <optgroup label="🚕 Transporte de pasajeros">
+                <option value="dejar_pasajero">Dejar pasajero</option>
+                <option value="recoger_pasajero">Recoger pasajero</option>
+              </optgroup>
+              <optgroup label="📦 Delivery / Entregas">
+                <option value="moto_delivery">Moto delivery</option>
+                <option value="auto_delivery">Auto delivery</option>
+                <option value="repartidor_pedido">Repartidor de pedido</option>
+                <option value="entrega_encomienda">Entrega de encomienda</option>
+              </optgroup>
+            </select>
+          </div>
+        </div>
+        <p class="muted tsm" style="margin-top:4px">La fecha y hora de ingreso no se modifican.</p>
+        <div class="fa">
+          <button type="submit" class="btn btn-primary">✓ Guardar datos</button>
+          <button type="button" class="btn" onclick="closeModal('modal-edit-taxi')">Cancelar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<script>
+function capitalizar(input) {
+  input.value = input.value.toLowerCase().replace(/\b\w/g, letra => letra.toUpperCase());
+}
+function abrirEditarTaxi(d){
+  document.getElementById('et-id').value=d.id;
+  document.getElementById('et-placa').value=d.placa||'';
+  document.getElementById('et-color').value=d.color||'';
+  document.getElementById('et-nombre').value=d.nombre||'';
+  document.getElementById('et-cedula').value=d.ci||'';
+  document.getElementById('et-empresa').value=d.empresa||'';
+  document.getElementById('et-motivo').value=d.motivo||'';
+  openModal('modal-edit-taxi');
+}
+let acReloadTimer=setTimeout(()=>window.location.reload(),120000);
+document.addEventListener('click',e=>{
+  if(e.target.closest('#modal-edit-taxi')){clearTimeout(acReloadTimer);}
+});
+</script>

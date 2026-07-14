@@ -28,6 +28,7 @@ $router->post('/registro/pie',   'RegistroController', 'guardarPie');
 // Activos
 $router->get('/activos',         'ActivosController', 'index');
 $router->post('/activos/salida', 'ActivosController', 'salida');
+$router->post('/activos/editar-taxi', 'ActivosController', 'editarTaxi');
 
 // Historial
 $router->get('/historial',         'HistorialController', 'index');
@@ -57,5 +58,6 @@ $router->get('/reportes/datos', 'ReportesController', 'datos');
 // Autocomplete (AJAX, requiere sesión)
 $router->get('/autocomplete/placa', 'ReportesController', 'buscarPlaca');
 $router->get('/autocomplete/ci',    'ReportesController', 'buscarCI');
+$router->get('/autocomplete/empresa', 'ReportesController', 'buscarEmpresa');
 
 $router->dispatch();

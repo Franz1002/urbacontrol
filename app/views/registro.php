@@ -16,53 +16,70 @@ $extraJs = '<script src="' . APP_URL . '/assets/js/autocomplete.js"></script>';
   <a href="<?= APP_URL ?>/registro?tipo=pie" class="tab <?= $tipo === 'pie' ? 'active' : '' ?>">🚶 A pie</a>
 </div>
 <?php if ($tipo === 'taxi'): ?>
-  <form method="POST" action="<?= APP_URL ?>/registro/taxi">
+  <form method="POST" action="<?= APP_URL ?>/registro/taxi" onsubmit="return validarCasa('t')">
     <div class="card">
       <div class="ch"><span class="ct">Vehículo y conductor</span></div>
       <div class="cb">
+        <div class="alert" style="background:var(--blue-bg);border-color:var(--blue-b);color:var(--text2);font-size:12px;margin-bottom:12px;align-items:flex-start">
+          <span>💡</span>
+          <span>Solo la <strong>casa de destino</strong> es obligatoria. Podés registrar el ingreso al instante y completar los demás datos después, desde <strong>Dentro Ahora</strong>.</span>
+        </div>
         <div class="fsec">
           <div class="fst">Vehículo</div>
           <div class="g3">
             <div class="field">
-              <label>Placa * <span id="t-ac-badge" class="ac-badge">✓ Autorellenado</span></label>
+              <label>Placa <span class="muted tsm">(opcional)</span> <span id="t-ac-badge" class="ac-badge">✓ Autorellenado</span></label>
               <div class="ac-wrap">
-                <input id="t-placa" name="placa" placeholder="Escribe la placa..." autocomplete="off" required
+                <input id="t-placa" name="placa" placeholder="Escribe la placa..." autocomplete="off"
                   oninput="this.value=this.value.toUpperCase();acPlacaInput(this.value)" onkeydown="acTaxiKeydown(event)">
                 <div class="ac-dropdown" id="ac-taxi"></div>
               </div>
             </div>
-            <div class="field"><label>Color *</label><input id="t-color" name="color" placeholder="Ej: Blanco"
-                oninput="capitalizar(this); markEdited('t-color')" required></div>
+            <div class="field"><label>Color <span class="muted tsm">(opcional)</span></label><input id="t-color" name="color" placeholder="Ej: Blanco"
+                oninput="capitalizar(this); markEdited('t-color')"></div>
             <div class="field"><label>Casa de destino *</label>
-              <select name="numero_casa" id="t-casa" required>
-                <option value="">— Seleccionar —</option>
-                <?php foreach ($casas as $c): ?>
-                  <option value="<?= htmlspecialchars($c['numero']) ?>"><?= htmlspecialchars($c['numero']) ?> —
-                    <?= htmlspecialchars($c['propietario'] ?? '') ?>
-                  </option>
-                <?php endforeach; ?>
-              </select>
+              <div class="ac-wrap">
+                <input id="t-casa-buscar" placeholder="Escribe el N° de casa..." autocomplete="off" required
+                  oninput="acCasaInput('t',this.value)" onkeydown="acCasaKeydown(event,'t')" onfocus="acCasaInput('t',this.value)">
+                <input type="hidden" name="numero_casa" id="t-casa">
+                <div class="ac-dropdown" id="ac-casa-t"></div>
+              </div>
             </div>
           </div>
         </div>
         <div class="fsec">
           <div class="fst">Conductor</div>
-          <div class="g2">
-            <div class="field"><label>Nombre completo *</label><input id="t-nombre-conductor" name="nombre_conductor"
-                placeholder="Nombre y apellidos" oninput="capitalizar(this); markEdited('t-nombre-conductor')" required>
+          <div class="g3">
+            <div class="field"><label>Nombre completo <span class="muted tsm">(opcional)</span></label><input id="t-nombre-conductor" name="nombre_conductor"
+                placeholder="Nombre y apellidos" oninput="capitalizar(this); markEdited('t-nombre-conductor')">
             </div>
-            <div class="field"><label>Cédula de identidad *</label><input id="t-cedula" name="cedula"
-                placeholder="7845123" oninput="markEdited('t-cedula')" required></div>
+            <div class="field"><label>Cédula de identidad <span class="muted tsm">(opcional)</span></label><input id="t-cedula" name="cedula"
+                placeholder="7845123" oninput="markEdited('t-cedula')"></div>
+            <div class="field"><label>Empresa / Radio móvil <span class="muted tsm">(opcional)</span></label>
+              <div class="ac-wrap">
+                <input id="t-empresa" name="empresa" placeholder="Ej: Dorada, Panamericana..." autocomplete="off"
+                  oninput="capitalizar(this); acEmpresaInput(this.value)" onkeydown="acEmpresaKeydown(event)">
+                <div class="ac-dropdown" id="ac-empresa"></div>
+              </div>
+            </div>
           </div>
         </div>
         <div class="fsec">
           <div class="fst">Motivo</div>
           <div class="g2">
-            <div class="field"><label>Motivo *</label>
-              <select name="motivo" required>
+            <div class="field"><label>Motivo <span class="muted tsm">(opcional)</span></label>
+              <select name="motivo">
                 <option value="">— Seleccionar —</option>
-                <option value="dejar_pasajero">Dejar pasajero</option>
-                <option value="recoger_pasajero">Recoger pasajero</option>
+                <optgroup label="🚕 Transporte de pasajeros">
+                  <option value="dejar_pasajero">Dejar pasajero</option>
+                  <option value="recoger_pasajero">Recoger pasajero</option>
+                </optgroup>
+                <optgroup label="📦 Delivery / Entregas">
+                  <option value="moto_delivery">Moto delivery</option>
+                  <option value="auto_delivery">Auto delivery</option>
+                  <option value="repartidor_pedido">Repartidor de pedido</option>
+                  <option value="entrega_encomienda">Entrega de encomienda</option>
+                </optgroup>
               </select>
             </div>
             <div class="field"><label>Observaciones</label><input name="observaciones" placeholder="Opcional"></div>
@@ -76,7 +93,7 @@ $extraJs = '<script src="' . APP_URL . '/assets/js/autocomplete.js"></script>';
     </div>
   </form>
 <?php else: ?>
-  <form method="POST" action="<?= APP_URL ?>/registro/pie">
+  <form method="POST" action="<?= APP_URL ?>/registro/pie" onsubmit="return validarCasa('p')">
     <div class="card">
       <div class="ch"><span class="ct">Datos del visitante</span></div>
       <div class="cb">
@@ -100,14 +117,12 @@ $extraJs = '<script src="' . APP_URL . '/assets/js/autocomplete.js"></script>';
               </div>
             </div>
             <div class="field"><label>Casa visitada *</label>
-              <select name="numero_casa" id="p-casa" required>
-                <option value="">— Seleccionar —</option>
-                <?php foreach ($casas as $c): ?>
-                  <option value="<?= htmlspecialchars($c['numero']) ?>"><?= htmlspecialchars($c['numero']) ?> —
-                    <?= htmlspecialchars($c['propietario'] ?? '') ?>
-                  </option>
-                <?php endforeach; ?>
-              </select>
+              <div class="ac-wrap">
+                <input id="p-casa-buscar" placeholder="Escribe el N° de casa..." autocomplete="off" required
+                  oninput="acCasaInput('p',this.value)" onkeydown="acCasaKeydown(event,'p')" onfocus="acCasaInput('p',this.value)">
+                <input type="hidden" name="numero_casa" id="p-casa">
+                <div class="ac-dropdown" id="ac-casa-p"></div>
+              </div>
             </div>
           </div>
         </div>
@@ -144,6 +159,7 @@ $extraJs = '<script src="' . APP_URL . '/assets/js/autocomplete.js"></script>';
 
 <?php endif; ?>
   <script>
+    const CASAS = <?= json_encode(array_map(fn($c) => ['numero' => $c['numero'], 'propietario' => $c['propietario'] ?? ''], $casas)) ?>;
     function capitalizar(input) {
       input.value = input.value
         .toLowerCase()

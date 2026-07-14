@@ -13,19 +13,21 @@ class RegistroController extends Controller
     public function guardarTaxi(): void
     {
         Auth::require();
-        foreach (['numero_casa', 'placa', 'color', 'nombre_conductor', 'cedula', 'motivo'] as $c)
-            if (empty($_POST[$c]))
-                $this->redirect('/registro?err=' . urlencode("Campo '$c' obligatorio.") . '&tipo=taxi');
-        if (!in_array($_POST['motivo'], ['dejar_pasajero', 'recoger_pasajero']))
+        if (empty($_POST['numero_casa']))
+            $this->redirect('/registro?err=' . urlencode('La casa de destino es obligatoria.') . '&tipo=taxi');
+        $motivos = ['dejar_pasajero', 'recoger_pasajero', 'moto_delivery', 'auto_delivery', 'repartidor_pedido', 'entrega_encomienda'];
+        if (!empty($_POST['motivo']) && !in_array($_POST['motivo'], $motivos))
             $this->redirect('/registro?err=' . urlencode('Motivo no válido.') . '&tipo=taxi');
-        $color = ucwords(strtolower($this->post('color')));
-        $nombre = ucwords(strtolower($this->post('nombre_conductor')));
+        $color = $this->post('color') ? ucwords(strtolower($this->post('color'))) : null;
+        $nombre = $this->post('nombre_conductor') ? ucwords(strtolower($this->post('nombre_conductor'))) : null;
+        $empresa = $this->post('empresa') ? ucwords(strtolower($this->post('empresa'))) : null;
         (new IngresoTaxi())->create([
             'numero_casa' => $this->post('numero_casa'),
             'placa' => $this->post('placa'),
             'color' => $color,
             'nombre_conductor' => $nombre,
             'cedula' => $this->post('cedula'),
+            'empresa' => $empresa,
             'motivo' => $this->post('motivo'),
             'observaciones' => $this->post('observaciones'),
         ], Auth::user()['id']);

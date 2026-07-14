@@ -40,6 +40,10 @@ class ReportesController extends Controller {
         Auth::require();
         $this->json(['success'=>true,'data'=>(new IngresoTaxi())->buscarPlaca($this->get('placa'))]);
     }
+    public function buscarEmpresa(): void {
+        Auth::require();
+        $this->json(['success'=>true,'data'=>(new IngresoTaxi())->buscarEmpresas($this->get('q'))]);
+    }
     public function buscarCI(): void {
         Auth::require();
         $this->json(['success'=>true,'data'=>(new IngresoPie())->buscarCI($this->get('q'),$this->get('tipo'))]);

@@ -14,4 +14,21 @@ class ActivosController extends Controller {
         $ok = $tipo==='taxi'?(new IngresoTaxi())->registrarSalida($id):(new IngresoPie())->registrarSalida($id);
         $this->redirect($ok?'/activos?ok='.urlencode('Salida registrada ✓'):'/activos?err='.urlencode('Registro no encontrado.'));
     }
+    public function editarTaxi(): void {
+        Auth::require();
+        $id=(int)($_POST['id']??0);
+        if (!$id) $this->redirect('/activos?err='.urlencode('ID inválido.'));
+        $motivos=['dejar_pasajero','recoger_pasajero','moto_delivery','auto_delivery','repartidor_pedido','entrega_encomienda'];
+        if (!empty($_POST['motivo']) && !in_array($_POST['motivo'],$motivos))
+            $this->redirect('/activos?err='.urlencode('Motivo no válido.'));
+        (new IngresoTaxi())->actualizarDatos($id,[
+            'placa' => $this->post('placa'),
+            'color' => $this->post('color') ? ucwords(strtolower($this->post('color'))) : null,
+            'nombre_conductor' => $this->post('nombre_conductor') ? ucwords(strtolower($this->post('nombre_conductor'))) : null,
+            'cedula' => $this->post('cedula'),
+            'empresa' => $this->post('empresa') ? ucwords(strtolower($this->post('empresa'))) : null,
+            'motivo' => $this->post('motivo'),
+        ]);
+        $this->redirect('/activos?ok='.urlencode('Datos actualizados ✓'));
+    }
 }

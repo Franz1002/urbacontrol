@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title><?= $pageTitle ?? APP_NAME ?></title>
+<script>(function(){try{if(localStorage.getItem('uc_theme')==='light')document.documentElement.setAttribute('data-theme','light');}catch(e){}})();</script>
 <link rel="stylesheet" href="<?= APP_URL ?>/assets/css/app.css">
 </head>
 <body>
@@ -35,6 +36,7 @@ try { $cntAct = count((new IngresoTaxi())->getActivos()) + count((new IngresoPie
     <span class="topbar-page"><?= $pageSlug ?? '' ?></span>
     <div class="ts"></div>
     <div id="clock" class="clock"></div>
+    <button type="button" class="theme-toggle" id="themeToggle" onclick="toggleTheme()" title="Cambiar tema">🌙</button>
     <div class="tb-user">
       <div class="avatar <?= $isAdmin?'av-admin':'av-guardia' ?>"><?= htmlspecialchars($initials) ?></div>
       <div>
