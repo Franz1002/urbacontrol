@@ -1,9 +1,12 @@
 <?php
 class IngresoPie extends Model {
     public function create(array $d, int $uid): int {
+        $horaIngreso = $d['hora_ingreso'] ?? date('Y-m-d H:i:s');
+        $horaSalida  = $d['hora_salida'] ?? null;
+        $activo      = $horaSalida ? 0 : 1;
         return $this->execute(
-            'INSERT INTO ingresos_pie (numero_casa,nombre_visitante,cedula,motivo_visita,autorizado_por,observaciones,registrado_por) VALUES (?,?,?,?,?,?,?)',
-            [$d['numero_casa'],$d['nombre_visitante'],$d['cedula']??'',$d['motivo_visita']??'',$d['autorizado_por']??'',$d['observaciones']??'',$uid]
+            'INSERT INTO ingresos_pie (numero_casa,nombre_visitante,cedula,motivo_visita,autorizado_por,observaciones,hora_ingreso,hora_salida,activo,registrado_por) VALUES (?,?,?,?,?,?,?,?,?,?)',
+            [$d['numero_casa'],$d['nombre_visitante'],$d['cedula']??'',$d['motivo_visita']??'',$d['autorizado_por']??'',$d['observaciones']??'',$horaIngreso,$horaSalida,$activo,$uid]
         );
     }
     public function registrarSalida(int $id): bool {

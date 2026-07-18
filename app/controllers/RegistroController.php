@@ -1,6 +1,28 @@
 <?php
 class RegistroController extends Controller
 {
+    private function horasManuales(string $tipoRedirect): array
+    {
+        if (empty($_POST['manual'])) return [null, null];
+        $hi = $this->post('hora_ingreso_manual');
+        $hs = $this->post('hora_salida_manual');
+        if (empty($hi))
+            $this->redirect('/registro?err=' . urlencode('Falta la fecha y hora de ingreso.') . '&tipo=' . $tipoRedirect);
+        $hiTs = strtotime($hi);
+        if (!$hiTs || $hiTs > time())
+            $this->redirect('/registro?err=' . urlencode('La fecha de ingreso no puede ser futura.') . '&tipo=' . $tipoRedirect);
+        $horaIngreso = date('Y-m-d H:i:s', $hiTs);
+        $horaSalida = null;
+        if (!empty($hs)) {
+            $hsTs = strtotime($hs);
+            if (!$hsTs || $hsTs > time())
+                $this->redirect('/registro?err=' . urlencode('La fecha de salida no puede ser futura.') . '&tipo=' . $tipoRedirect);
+            if ($hsTs < $hiTs)
+                $this->redirect('/registro?err=' . urlencode('La salida no puede ser antes del ingreso.') . '&tipo=' . $tipoRedirect);
+            $horaSalida = date('Y-m-d H:i:s', $hsTs);
+        }
+        return [$horaIngreso, $horaSalida];
+    }
     public function index(): void
     {
         Auth::require();
@@ -15,9 +37,10 @@ class RegistroController extends Controller
         Auth::require();
         if (empty($_POST['numero_casa']))
             $this->redirect('/registro?err=' . urlencode('La casa de destino es obligatoria.') . '&tipo=taxi');
-        $motivos = ['dejar_pasajero', 'recoger_pasajero', 'moto_delivery', 'auto_delivery', 'repartidor_pedido', 'entrega_encomienda'];
+        $motivos = ['dejar_pasajero', 'recoger_pasajero', 'moto_delivery', 'auto_delivery', 'repartidor_pedido', 'entrega_encomienda', 'otro'];
         if (!empty($_POST['motivo']) && !in_array($_POST['motivo'], $motivos))
             $this->redirect('/registro?err=' . urlencode('Motivo no válido.') . '&tipo=taxi');
+        [$horaIngreso, $horaSalida] = $this->horasManuales('taxi');
         $color = $this->post('color') ? ucwords(strtolower($this->post('color'))) : null;
         $nombre = $this->post('nombre_conductor') ? ucwords(strtolower($this->post('nombre_conductor'))) : null;
         $empresa = $this->post('empresa') ? ucwords(strtolower($this->post('empresa'))) : null;
@@ -30,6 +53,8 @@ class RegistroController extends Controller
             'empresa' => $empresa,
             'motivo' => $this->post('motivo'),
             'observaciones' => $this->post('observaciones'),
+            'hora_ingreso' => $horaIngreso,
+            'hora_salida' => $horaSalida,
         ], Auth::user()['id']);
         $this->redirect('/registro?ok=' . urlencode('Ingreso en taxi registrado ✓') . '&tipo=taxi');
     }
@@ -38,6 +63,7 @@ class RegistroController extends Controller
         Auth::require();
         if (empty($_POST['numero_casa']) || empty($_POST['nombre_visitante']))
             $this->redirect('/registro?err=' . urlencode('Casa y nombre son obligatorios.') . '&tipo=pie');
+        [$horaIngreso, $horaSalida] = $this->horasManuales('pie');
         $visitante = ucwords(strtolower($this->post('nombre_visitante')));
         $autorizado = ucwords(strtolower($this->post('autorizado_por')));
         (new IngresoPie())->create([
@@ -47,6 +73,8 @@ class RegistroController extends Controller
             'motivo_visita' => $this->post('motivo_visita'),
             'autorizado_por'=>$autorizado,
             'observaciones' => $this->post('observaciones'),
+            'hora_ingreso' => $horaIngreso,
+            'hora_salida' => $horaSalida,
         ], Auth::user()['id']);
         $this->redirect('/registro?ok=' . urlencode('Ingreso a pie registrado ✓') . '&tipo=pie');
     }

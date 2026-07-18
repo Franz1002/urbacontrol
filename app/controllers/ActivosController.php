@@ -18,7 +18,7 @@ class ActivosController extends Controller {
         Auth::require();
         $id=(int)($_POST['id']??0);
         if (!$id) $this->redirect('/activos?err='.urlencode('ID inválido.'));
-        $motivos=['dejar_pasajero','recoger_pasajero','moto_delivery','auto_delivery','repartidor_pedido','entrega_encomienda'];
+        $motivos=['dejar_pasajero','recoger_pasajero','moto_delivery','auto_delivery','repartidor_pedido','entrega_encomienda','otro'];
         if (!empty($_POST['motivo']) && !in_array($_POST['motivo'],$motivos))
             $this->redirect('/activos?err='.urlencode('Motivo no válido.'));
         (new IngresoTaxi())->actualizarDatos($id,[

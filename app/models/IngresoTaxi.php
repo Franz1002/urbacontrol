@@ -1,9 +1,12 @@
 <?php
 class IngresoTaxi extends Model {
     public function create(array $d, int $uid): int {
+        $horaIngreso = $d['hora_ingreso'] ?? date('Y-m-d H:i:s');
+        $horaSalida  = $d['hora_salida'] ?? null;
+        $activo      = $horaSalida ? 0 : 1;
         return $this->execute(
-            'INSERT INTO ingresos_taxi (numero_casa,placa,color,nombre_conductor,cedula,empresa,motivo,observaciones,registrado_por) VALUES (?,?,?,?,?,?,?,?,?)',
-            [$d['numero_casa'], !empty($d['placa'])?strtoupper($d['placa']):null, $d['color']?:null, $d['nombre_conductor']?:null, $d['cedula']?:null, $d['empresa']?:null, $d['motivo']?:null, $d['observaciones']??'', $uid]
+            'INSERT INTO ingresos_taxi (numero_casa,placa,color,nombre_conductor,cedula,empresa,motivo,observaciones,hora_ingreso,hora_salida,activo,registrado_por) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)',
+            [$d['numero_casa'], !empty($d['placa'])?strtoupper($d['placa']):null, $d['color']?:null, $d['nombre_conductor']?:null, $d['cedula']?:null, $d['empresa']?:null, $d['motivo']?:null, $d['observaciones']??'', $horaIngreso, $horaSalida, $activo, $uid]
         );
     }
     public function actualizarDatos(int $id, array $d): bool {
@@ -23,13 +26,13 @@ class IngresoTaxi extends Model {
              WHERE t.activo=1 ORDER BY t.hora_ingreso"
         );
     }
-    public function buscarPlaca(string $placa): array {
+    public function buscarPlaca(string $q): array {
         return $this->query(
             "SELECT placa,color,nombre_conductor,cedula,
                     (SELECT t2.empresa FROM ingresos_taxi t2 WHERE t2.placa=t.placa AND t2.empresa IS NOT NULL AND t2.empresa<>'' ORDER BY t2.hora_ingreso DESC LIMIT 1) AS empresa
-             FROM ingresos_taxi t WHERE placa LIKE ?
+             FROM ingresos_taxi t WHERE placa LIKE ? OR cedula LIKE ?
              GROUP BY placa,color,nombre_conductor,cedula ORDER BY MAX(hora_ingreso) DESC LIMIT 8",
-            ["%$placa%"]
+            ["%$q%", "%$q%"]
         );
     }
     public function buscarEmpresas(string $q): array {

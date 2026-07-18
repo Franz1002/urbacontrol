@@ -1,31 +1,33 @@
 /* assets/js/autocomplete.js */
-let acTaxiTimer=null,acTaxiData=[],acTaxiIdx=-1;
-function acPlacaInput(val){
-  clearTimeout(acTaxiTimer);val=val.toUpperCase();
-  if(val.length<2){acClose('ac-taxi');return;}
-  acTaxiTimer=setTimeout(async()=>{
+let acTaxiTimer={},acTaxiData={},acTaxiIdx={};
+function acPlacaInput(prefix,val){
+  clearTimeout(acTaxiTimer[prefix]);val=val.toUpperCase();
+  const dropId='ac-taxi-'+prefix;
+  if(val.length<2){acClose(dropId);return;}
+  acTaxiTimer[prefix]=setTimeout(async()=>{
     const r=await apiFetch(APP_URL+'/autocomplete/placa?placa='+encodeURIComponent(val));
-    if(!r.success||!r.data.length){acClose('ac-taxi');return;}
-    acTaxiData=r.data;acTaxiIdx=-1;
-    const dd=document.getElementById('ac-taxi');
-    dd.innerHTML=acTaxiData.map((d,i)=>`<div class="ac-item" id="act${i}" onclick="fillTaxi(${i})" onmouseover="acTaxiIdx=${i};acHl('ac-taxi',${i})"><span class="ac-main">${d.placa}</span><span class="ac-sub">${d.nombre_conductor} · CI: ${d.cedula} · ${d.color}</span></div>`).join('');
+    if(!r.success||!r.data.length){acClose(dropId);return;}
+    acTaxiData[prefix]=r.data;acTaxiIdx[prefix]=-1;
+    const dd=document.getElementById(dropId);
+    dd.innerHTML=r.data.map((d,i)=>`<div class="ac-item" onclick="fillTaxi('${prefix}',${i})" onmouseover="acTaxiIdx['${prefix}']=${i};acHl('${dropId}',${i})"><span class="ac-main">${d.placa}</span><span class="ac-sub">${d.nombre_conductor} · CI: ${d.cedula} · ${d.color}</span></div>`).join('');
     dd.classList.add('open');
   },280);
 }
-function fillTaxi(i){
-  const d=acTaxiData[i];
-  setAcField('t-placa',d.placa);setAcField('t-color',d.color);
-  setAcField('t-nombre-conductor',d.nombre_conductor);setAcField('t-cedula',d.cedula);
-  if(d.empresa){setAcField('t-empresa',d.empresa);acClose('ac-empresa');}
-  const b=document.getElementById('t-ac-badge');if(b)b.style.display='inline-flex';
-  acClose('ac-taxi');const c=document.getElementById('t-casa-buscar');if(c)c.focus();
+function fillTaxi(prefix,i){
+  const d=acTaxiData[prefix][i];
+  setAcField(prefix+'-placa',d.placa);setAcField(prefix+'-color',d.color);
+  setAcField(prefix+'-nombre-conductor',d.nombre_conductor);setAcField(prefix+'-cedula',d.cedula);
+  if(d.empresa){setAcField(prefix+'-empresa',d.empresa);acClose('ac-empresa-'+prefix);}
+  const b=document.getElementById(prefix+'-ac-badge');if(b)b.style.display='inline-flex';
+  acClose('ac-taxi-'+prefix);const c=document.getElementById(prefix+'-casa-buscar');if(c)c.focus();
 }
-function acTaxiKeydown(e){
-  const items=document.querySelectorAll('#ac-taxi .ac-item');if(!items.length)return;
-  if(e.key==='ArrowDown'){acTaxiIdx=Math.min(acTaxiIdx+1,items.length-1);acHl('ac-taxi',acTaxiIdx);e.preventDefault();}
-  else if(e.key==='ArrowUp'){acTaxiIdx=Math.max(acTaxiIdx-1,0);acHl('ac-taxi',acTaxiIdx);e.preventDefault();}
-  else if(e.key==='Enter'&&acTaxiIdx>=0){fillTaxi(acTaxiIdx);e.preventDefault();}
-  else if(e.key==='Escape')acClose('ac-taxi');
+function acTaxiKeydown(e,prefix){
+  const dropId='ac-taxi-'+prefix;
+  const items=document.querySelectorAll(`#${dropId} .ac-item`);if(!items.length)return;
+  if(e.key==='ArrowDown'){acTaxiIdx[prefix]=Math.min((acTaxiIdx[prefix]??-1)+1,items.length-1);acHl(dropId,acTaxiIdx[prefix]);e.preventDefault();}
+  else if(e.key==='ArrowUp'){acTaxiIdx[prefix]=Math.max((acTaxiIdx[prefix]??0)-1,0);acHl(dropId,acTaxiIdx[prefix]);e.preventDefault();}
+  else if(e.key==='Enter'&&acTaxiIdx[prefix]>=0){fillTaxi(prefix,acTaxiIdx[prefix]);e.preventDefault();}
+  else if(e.key==='Escape')acClose(dropId);
 }
 let acPieTimers={nombre:null,ci:null},acPieData={nombre:[],ci:[]},acPieIdx={nombre:-1,ci:-1};
 function acPieInput(tipo,val){
@@ -93,30 +95,32 @@ function acCasaKeydown(e,prefix){
   else if(e.key==='Enter'&&acCasaIdx[prefix]>=0){selCasa(prefix,acCasaIdx[prefix]);e.preventDefault();}
   else if(e.key==='Escape')acClose(dropId);
 }
-let acEmpTimer=null,acEmpData=[],acEmpIdx=-1;
-function acEmpresaInput(val){
-  clearTimeout(acEmpTimer);
-  if(val.trim().length<1){acClose('ac-empresa');return;}
-  acEmpTimer=setTimeout(async()=>{
+let acEmpTimer={},acEmpData={},acEmpIdx={};
+function acEmpresaInput(prefix,val){
+  clearTimeout(acEmpTimer[prefix]);
+  const dropId='ac-empresa-'+prefix;
+  if(val.trim().length<1){acClose(dropId);return;}
+  acEmpTimer[prefix]=setTimeout(async()=>{
     const r=await apiFetch(APP_URL+'/autocomplete/empresa?q='+encodeURIComponent(val));
-    if(!r.success||!r.data.length){acClose('ac-empresa');return;}
-    acEmpData=r.data;acEmpIdx=-1;
-    const dd=document.getElementById('ac-empresa');
-    dd.innerHTML=acEmpData.map((d,i)=>`<div class="ac-item" id="ace${i}" onclick="fillEmpresa(${i})" onmouseover="acEmpIdx=${i};acHl('ac-empresa',${i})"><span class="ac-main">${d.empresa}</span></div>`).join('');
+    if(!r.success||!r.data.length){acClose(dropId);return;}
+    acEmpData[prefix]=r.data;acEmpIdx[prefix]=-1;
+    const dd=document.getElementById(dropId);
+    dd.innerHTML=r.data.map((d,i)=>`<div class="ac-item" onclick="fillEmpresa('${prefix}',${i})" onmouseover="acEmpIdx['${prefix}']=${i};acHl('${dropId}',${i})"><span class="ac-main">${d.empresa}</span></div>`).join('');
     dd.classList.add('open');
   },250);
 }
-function fillEmpresa(i){
-  const d=acEmpData[i];
-  setAcField('t-empresa',d.empresa);
-  acClose('ac-empresa');
+function fillEmpresa(prefix,i){
+  const d=acEmpData[prefix][i];
+  setAcField(prefix+'-empresa',d.empresa);
+  acClose('ac-empresa-'+prefix);
 }
-function acEmpresaKeydown(e){
-  const items=document.querySelectorAll('#ac-empresa .ac-item');if(!items.length)return;
-  if(e.key==='ArrowDown'){acEmpIdx=Math.min(acEmpIdx+1,items.length-1);acHl('ac-empresa',acEmpIdx);e.preventDefault();}
-  else if(e.key==='ArrowUp'){acEmpIdx=Math.max(acEmpIdx-1,0);acHl('ac-empresa',acEmpIdx);e.preventDefault();}
-  else if(e.key==='Enter'&&acEmpIdx>=0){fillEmpresa(acEmpIdx);e.preventDefault();}
-  else if(e.key==='Escape')acClose('ac-empresa');
+function acEmpresaKeydown(e,prefix){
+  const dropId='ac-empresa-'+prefix;
+  const items=document.querySelectorAll(`#${dropId} .ac-item`);if(!items.length)return;
+  if(e.key==='ArrowDown'){acEmpIdx[prefix]=Math.min((acEmpIdx[prefix]??-1)+1,items.length-1);acHl(dropId,acEmpIdx[prefix]);e.preventDefault();}
+  else if(e.key==='ArrowUp'){acEmpIdx[prefix]=Math.max((acEmpIdx[prefix]??0)-1,0);acHl(dropId,acEmpIdx[prefix]);e.preventDefault();}
+  else if(e.key==='Enter'&&acEmpIdx[prefix]>=0){fillEmpresa(prefix,acEmpIdx[prefix]);e.preventDefault();}
+  else if(e.key==='Escape')acClose(dropId);
 }
 function validarCasa(prefix){
   const hidden=document.getElementById(prefix+'-casa');

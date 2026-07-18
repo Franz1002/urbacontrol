@@ -5,7 +5,7 @@ define('DB_USER',    'root');
 define('DB_PASS',    '');
 define('DB_CHARSET', 'utf8mb4');
 define('APP_NAME',   'UrbaControl');
-define('APP_URL',    'http://192.168.100.4/urbacontrol');
+define('APP_URL',    'http://localhost/urbacontrol');
 define('URB_NOMBRE', 'OTB SIDUMSS NORTE PLAN A');
 define('URB_CIUDAD', 'Cochabamba — Zona Puntiti, Bolivia');
 date_default_timezone_set('America/La_Paz');

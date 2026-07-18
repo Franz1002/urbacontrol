@@ -30,9 +30,9 @@ $extraJs = '<script src="' . APP_URL . '/assets/js/autocomplete.js"></script>';
             <div class="field">
               <label>Placa <span class="muted tsm">(opcional)</span> <span id="t-ac-badge" class="ac-badge">✓ Autorellenado</span></label>
               <div class="ac-wrap">
-                <input id="t-placa" name="placa" placeholder="Escribe la placa..." autocomplete="off"
-                  oninput="this.value=this.value.toUpperCase();acPlacaInput(this.value)" onkeydown="acTaxiKeydown(event)">
-                <div class="ac-dropdown" id="ac-taxi"></div>
+                <input id="t-placa" name="placa" placeholder="Escribe la placa o cédula..." autocomplete="off"
+                  oninput="this.value=this.value.toUpperCase();acPlacaInput('t',this.value)" onkeydown="acTaxiKeydown(event,'t')">
+                <div class="ac-dropdown" id="ac-taxi-t"></div>
               </div>
             </div>
             <div class="field"><label>Color <span class="muted tsm">(opcional)</span></label><input id="t-color" name="color" placeholder="Ej: Blanco"
@@ -58,8 +58,8 @@ $extraJs = '<script src="' . APP_URL . '/assets/js/autocomplete.js"></script>';
             <div class="field"><label>Empresa / Radio móvil <span class="muted tsm">(opcional)</span></label>
               <div class="ac-wrap">
                 <input id="t-empresa" name="empresa" placeholder="Ej: Dorada, Panamericana..." autocomplete="off"
-                  oninput="capitalizar(this); acEmpresaInput(this.value)" onkeydown="acEmpresaKeydown(event)">
-                <div class="ac-dropdown" id="ac-empresa"></div>
+                  oninput="capitalizar(this); acEmpresaInput('t',this.value)" onkeydown="acEmpresaKeydown(event,'t')">
+                <div class="ac-dropdown" id="ac-empresa-t"></div>
               </div>
             </div>
           </div>
@@ -68,7 +68,7 @@ $extraJs = '<script src="' . APP_URL . '/assets/js/autocomplete.js"></script>';
           <div class="fst">Motivo</div>
           <div class="g2">
             <div class="field"><label>Motivo <span class="muted tsm">(opcional)</span></label>
-              <select name="motivo">
+              <select name="motivo" id="t-motivo" onchange="hintOtro(this)">
                 <option value="">— Seleccionar —</option>
                 <optgroup label="🚕 Transporte de pasajeros">
                   <option value="dejar_pasajero">Dejar pasajero</option>
@@ -80,9 +80,24 @@ $extraJs = '<script src="' . APP_URL . '/assets/js/autocomplete.js"></script>';
                   <option value="repartidor_pedido">Repartidor de pedido</option>
                   <option value="entrega_encomienda">Entrega de encomienda</option>
                 </optgroup>
+                <optgroup label="🔧 Servicios">
+                  <option value="otro">Otro (ELFEC, ENTEL, Tigo, Alcaldía, etc.)</option>
+                </optgroup>
               </select>
             </div>
-            <div class="field"><label>Observaciones</label><input name="observaciones" placeholder="Opcional"></div>
+            <div class="field"><label>Observaciones</label><input name="observaciones" id="t-observaciones" placeholder="Opcional"></div>
+          </div>
+        </div>
+        <div class="fsec">
+          <label class="manual-toggle">
+            <input type="checkbox" name="manual" id="t-manual" onchange="toggleManual('t')">
+            📝 Es un registro atrasado (anotado antes en el cuaderno)
+          </label>
+          <div class="g2" id="t-manual-fields" style="display:none;margin-top:10px">
+            <div class="field"><label>Fecha y hora de ingreso *</label>
+              <input type="datetime-local" name="hora_ingreso_manual" id="t-hi-manual"></div>
+            <div class="field"><label>Fecha y hora de salida <span class="muted tsm">(opcional, si ya salió)</span></label>
+              <input type="datetime-local" name="hora_salida_manual" id="t-hs-manual"></div>
           </div>
         </div>
         <div class="fa">
@@ -147,6 +162,18 @@ $extraJs = '<script src="' . APP_URL . '/assets/js/autocomplete.js"></script>';
           <div class="field" style="margin-top:4px"><label>Observaciones</label><textarea name="observaciones"
               placeholder="Información adicional..."></textarea></div>
         </div>
+        <div class="fsec">
+          <label class="manual-toggle">
+            <input type="checkbox" name="manual" id="p-manual" onchange="toggleManual('p')">
+            📝 Es un registro atrasado (anotado antes en el cuaderno)
+          </label>
+          <div class="g2" id="p-manual-fields" style="display:none;margin-top:10px">
+            <div class="field"><label>Fecha y hora de ingreso *</label>
+              <input type="datetime-local" name="hora_ingreso_manual" id="p-hi-manual"></div>
+            <div class="field"><label>Fecha y hora de salida <span class="muted tsm">(opcional, si ya salió)</span></label>
+              <input type="datetime-local" name="hora_salida_manual" id="p-hs-manual"></div>
+          </div>
+        </div>
         <div class="fa">
           <button type="submit" class="btn btn-primary">✓ Registrar ingreso a pie</button>
           <a href="<?= APP_URL ?>/registro?tipo=pie" class="btn">Limpiar</a>
@@ -164,5 +191,19 @@ $extraJs = '<script src="' . APP_URL . '/assets/js/autocomplete.js"></script>';
       input.value = input.value
         .toLowerCase()
         .replace(/\b\w/g, letra => letra.toUpperCase());
+    }
+    function toggleManual(prefix) {
+      const box = document.getElementById(prefix + '-manual');
+      const fields = document.getElementById(prefix + '-manual-fields');
+      const hi = document.getElementById(prefix + '-hi-manual');
+      fields.style.display = box.checked ? 'grid' : 'none';
+      hi.required = box.checked;
+      if (!box.checked) { hi.value = ''; document.getElementById(prefix + '-hs-manual').value = ''; }
+    }
+    function hintOtro(sel) {
+      const obs = document.getElementById('t-observaciones');
+      if (!obs) return;
+      if (sel.value === 'otro') { obs.placeholder = 'Ej: ELFEC ingresa a realizar instalación en casa #1'; obs.focus(); }
+      else obs.placeholder = 'Opcional';
     }
   </script>

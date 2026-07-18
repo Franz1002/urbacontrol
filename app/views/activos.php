@@ -1,4 +1,4 @@
-<?php $pageTitle='Dentro Ahora — '.APP_NAME; $pageSlug='activos'; ?>
+<?php $pageTitle='Dentro Ahora — '.APP_NAME; $pageSlug='activos'; $extraJs='<script src="'.APP_URL.'/assets/js/autocomplete.js"></script>'; ?>
 <div class="ph"><h1>Dentro ahora <span class="live-dot" style="margin-left:8px"></span></h1><p>Sin salida registrada</p></div>
 <?php if(!empty($success)): ?><div class="alert al-ok">✓ <?= htmlspecialchars($success) ?></div><?php endif; ?>
 <?php if(!empty($error)):   ?><div class="alert al-err">⚠ <?= htmlspecialchars($error) ?></div><?php endif; ?>
@@ -56,15 +56,29 @@
       <form method="POST" action="<?= APP_URL ?>/activos/editar-taxi">
         <input type="hidden" name="id" id="et-id">
         <div class="g2">
-          <div class="field"><label>Placa</label><input name="placa" id="et-placa" placeholder="Escribe la placa..." oninput="this.value=this.value.toUpperCase()"></div>
+          <div class="field">
+            <label>Placa / Cédula</label>
+            <div class="ac-wrap">
+              <input name="placa" id="et-placa" placeholder="Escribe la placa o cédula..." autocomplete="off"
+                oninput="this.value=this.value.toUpperCase();acPlacaInput('et',this.value)" onkeydown="acTaxiKeydown(event,'et')">
+              <div class="ac-dropdown" id="ac-taxi-et"></div>
+            </div>
+          </div>
           <div class="field"><label>Color</label><input name="color" id="et-color" placeholder="Ej: Blanco" oninput="capitalizar(this)"></div>
         </div>
         <div class="g2">
-          <div class="field"><label>Nombre del conductor</label><input name="nombre_conductor" id="et-nombre" placeholder="Nombre y apellidos" oninput="capitalizar(this)"></div>
+          <div class="field"><label>Nombre del conductor</label><input name="nombre_conductor" id="et-nombre-conductor" placeholder="Nombre y apellidos" oninput="capitalizar(this)"></div>
           <div class="field"><label>Cédula de identidad</label><input name="cedula" id="et-cedula" placeholder="7845123"></div>
         </div>
         <div class="g2">
-          <div class="field"><label>Empresa / Radio móvil</label><input name="empresa" id="et-empresa" placeholder="Ej: Dorada, Panamericana..." oninput="capitalizar(this)"></div>
+          <div class="field">
+            <label>Empresa / Radio móvil</label>
+            <div class="ac-wrap">
+              <input name="empresa" id="et-empresa" placeholder="Ej: Dorada, Panamericana..." autocomplete="off"
+                oninput="capitalizar(this); acEmpresaInput('et',this.value)" onkeydown="acEmpresaKeydown(event,'et')">
+              <div class="ac-dropdown" id="ac-empresa-et"></div>
+            </div>
+          </div>
           <div class="field"><label>Motivo</label>
             <select name="motivo" id="et-motivo">
               <option value="">— Seleccionar —</option>
@@ -77,6 +91,9 @@
                 <option value="auto_delivery">Auto delivery</option>
                 <option value="repartidor_pedido">Repartidor de pedido</option>
                 <option value="entrega_encomienda">Entrega de encomienda</option>
+              </optgroup>
+              <optgroup label="🔧 Servicios">
+                <option value="otro">Otro (ELFEC, ENTEL, Tigo, Alcaldía, etc.)</option>
               </optgroup>
             </select>
           </div>
@@ -99,7 +116,7 @@ function abrirEditarTaxi(d){
   document.getElementById('et-id').value=d.id;
   document.getElementById('et-placa').value=d.placa||'';
   document.getElementById('et-color').value=d.color||'';
-  document.getElementById('et-nombre').value=d.nombre||'';
+  document.getElementById('et-nombre-conductor').value=d.nombre||'';
   document.getElementById('et-cedula').value=d.ci||'';
   document.getElementById('et-empresa').value=d.empresa||'';
   document.getElementById('et-motivo').value=d.motivo||'';

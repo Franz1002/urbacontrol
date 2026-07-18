@@ -82,6 +82,8 @@ body,.topbar,.sidebar,.card,.metric,.field input,.field select,.field textarea,.
 .btn-logout:hover{border-color:var(--red-b);color:var(--red)}
 .theme-toggle{background:none;border:1px solid var(--border);color:var(--text2);width:30px;height:30px;border-radius:var(--r);cursor:pointer;font-size:14px;display:flex;align-items:center;justify-content:center;transition:all .15s}
 .theme-toggle:hover{border-color:var(--accent);color:var(--accent)}
+.manual-toggle{display:flex;align-items:center;gap:9px;font-size:13px;color:var(--text2);cursor:pointer;user-select:none}
+.manual-toggle input[type=checkbox]{width:16px;height:16px;accent-color:var(--accent);cursor:pointer}
 .sidebar{width:200px;background:var(--bg2);border-right:1px solid var(--border);display:flex;flex-direction:column;flex-shrink:0;padding:12px 0;overflow-y:auto}
 .ns-label{font-size:10px;font-family:var(--mono);color:var(--text3);text-transform:uppercase;letter-spacing:.1em;padding:8px 16px 4px}
 .nav-item{display:flex;align-items:center;gap:9px;padding:8px 10px;margin:1px 8px;border-radius:var(--r);cursor:pointer;color:var(--text2);font-size:13px;transition:all .15s;border:1px solid transparent;text-decoration:none}
