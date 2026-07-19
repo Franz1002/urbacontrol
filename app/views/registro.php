@@ -68,7 +68,7 @@ $extraJs = '<script src="' . APP_URL . '/assets/js/autocomplete.js"></script>';
           <div class="fst">Motivo</div>
           <div class="g2">
             <div class="field"><label>Motivo <span class="muted tsm">(opcional)</span></label>
-              <select name="motivo" id="t-motivo" onchange="hintOtro(this)">
+              <select name="motivo" id="t-motivo" onchange="hintOtro(this,'t')">
                 <option value="">— Seleccionar —</option>
                 <optgroup label="🚕 Transporte de pasajeros">
                   <option value="dejar_pasajero">Dejar pasajero</option>
@@ -199,11 +199,5 @@ $extraJs = '<script src="' . APP_URL . '/assets/js/autocomplete.js"></script>';
       fields.style.display = box.checked ? 'grid' : 'none';
       hi.required = box.checked;
       if (!box.checked) { hi.value = ''; document.getElementById(prefix + '-hs-manual').value = ''; }
-    }
-    function hintOtro(sel) {
-      const obs = document.getElementById('t-observaciones');
-      if (!obs) return;
-      if (sel.value === 'otro') { obs.placeholder = 'Ej: ELFEC ingresa a realizar instalación en casa #1'; obs.focus(); }
-      else obs.placeholder = 'Opcional';
     }
   </script>

@@ -30,7 +30,7 @@
             <?php if($esTaxi): ?>
             <button type="button" class="btn btn-sm" onclick='abrirEditarTaxi(<?= json_encode([
               "id"=>$r["id"],"placa"=>$r["placa"],"color"=>$r["color"]??"","nombre"=>$r["nombre"],
-              "ci"=>$r["ci"],"empresa"=>$r["empresa"]??"","motivo"=>$r["motivo"]
+              "ci"=>$r["ci"],"empresa"=>$r["empresa"]??"","motivo"=>$r["motivo"],"observaciones"=>$r["observaciones"]??""
             ]) ?>)'>✎ Completar</button>
             <?php endif; ?>
             <form method="POST" action="<?= APP_URL ?>/activos/salida">
@@ -80,7 +80,7 @@
             </div>
           </div>
           <div class="field"><label>Motivo</label>
-            <select name="motivo" id="et-motivo">
+            <select name="motivo" id="et-motivo" onchange="hintOtro(this,'et')">
               <option value="">— Seleccionar —</option>
               <optgroup label="🚕 Transporte de pasajeros">
                 <option value="dejar_pasajero">Dejar pasajero</option>
@@ -98,6 +98,7 @@
             </select>
           </div>
         </div>
+        <div class="field" style="margin-top:10px"><label>Observaciones</label><input name="observaciones" id="et-observaciones" placeholder="Opcional"></div>
         <p class="muted tsm" style="margin-top:4px">La fecha y hora de ingreso no se modifican.</p>
         <div class="fa">
           <button type="submit" class="btn btn-primary">✓ Guardar datos</button>
@@ -118,6 +119,7 @@ function abrirEditarTaxi(d){
   document.getElementById('et-color').value=d.color||'';
   document.getElementById('et-nombre-conductor').value=d.nombre||'';
   document.getElementById('et-cedula').value=d.ci||'';
+  document.getElementById('et-observaciones').value=d.observaciones||'';
   document.getElementById('et-empresa').value=d.empresa||'';
   document.getElementById('et-motivo').value=d.motivo||'';
   openModal('modal-edit-taxi');

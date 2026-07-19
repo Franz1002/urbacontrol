@@ -7,6 +7,12 @@ function startClock(){
 }
 function fmt(d){if(!d)return'—';return new Date(d).toLocaleTimeString('es-BO',{hour:'2-digit',minute:'2-digit'});}
 function fmtFull(d){if(!d)return'—';return new Date(d).toLocaleDateString('es-BO',{day:'2-digit',month:'2-digit',year:'numeric'})+' '+fmt(d);}
+function hintOtro(sel,prefix){
+  const obs=document.getElementById(prefix+'-observaciones');
+  if(!obs)return;
+  if(sel.value==='otro'){obs.placeholder='Ej: ELFEC ingresa a realizar instalación en casa #1';obs.focus();}
+  else obs.placeholder='Opcional';
+}
 function motLabel(m,t){if(t==='taxi'){const map={dejar_pasajero:'Dejar pasajero',recoger_pasajero:'Recoger pasajero',moto_delivery:'Moto delivery',auto_delivery:'Auto delivery',repartidor_pedido:'Repartidor de pedido',entrega_encomienda:'Entrega de encomienda',otro:'Otro'};return map[m]||m||'—';}return m||'—';}
 function tipoBadge(t){return t==='taxi'?'<span class="badge ba"><span class="bdot"></span>Taxi</span>':'<span class="badge bb"><span class="bdot"></span>A pie</span>';}
 function estadoBadge(a){return(a==1||a===true)?'<span class="badge bg"><span class="bdot"></span>Dentro</span>':'<span class="badge bgr">Salió</span>';}

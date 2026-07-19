@@ -11,8 +11,8 @@ class IngresoTaxi extends Model {
     }
     public function actualizarDatos(int $id, array $d): bool {
         return $this->run(
-            'UPDATE ingresos_taxi SET placa=?,color=?,nombre_conductor=?,cedula=?,empresa=?,motivo=? WHERE id=?',
-            [!empty($d['placa'])?strtoupper($d['placa']):null, $d['color']?:null, $d['nombre_conductor']?:null, $d['cedula']?:null, $d['empresa']?:null, $d['motivo']?:null, $id]
+            'UPDATE ingresos_taxi SET placa=?,color=?,nombre_conductor=?,cedula=?,empresa=?,motivo=?,observaciones=? WHERE id=?',
+            [!empty($d['placa'])?strtoupper($d['placa']):null, $d['color']?:null, $d['nombre_conductor']?:null, $d['cedula']?:null, $d['empresa']?:null, $d['motivo']?:null, $d['observaciones']??'', $id]
         ) > 0;
     }
     public function registrarSalida(int $id): bool {
@@ -21,7 +21,7 @@ class IngresoTaxi extends Model {
     public function getActivos(): array {
         return $this->query(
             "SELECT 'taxi' AS tipo,t.id,t.numero_casa AS casa,t.nombre_conductor AS nombre,
-                    t.cedula AS ci,t.placa,t.color,t.empresa,t.motivo,t.hora_ingreso,u.nombre AS guardia
+                    t.cedula AS ci,t.placa,t.color,t.empresa,t.motivo,t.observaciones,t.hora_ingreso,u.nombre AS guardia
              FROM ingresos_taxi t LEFT JOIN usuarios u ON t.registrado_por=u.id
              WHERE t.activo=1 ORDER BY t.hora_ingreso"
         );

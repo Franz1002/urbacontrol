@@ -28,6 +28,7 @@ class ActivosController extends Controller {
             'cedula' => $this->post('cedula'),
             'empresa' => $this->post('empresa') ? ucwords(strtolower($this->post('empresa'))) : null,
             'motivo' => $this->post('motivo'),
+            'observaciones' => $this->post('observaciones'),
         ]);
         $this->redirect('/activos?ok='.urlencode('Datos actualizados ✓'));
     }
