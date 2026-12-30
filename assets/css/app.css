@@ -112,6 +112,7 @@ th{text-align:left;padding:10px 14px;font-size:10px;font-family:var(--mono);colo
 td{padding:11px 14px;border-bottom:1px solid var(--border2);color:var(--text);vertical-align:middle}
 tr:last-child td{border-bottom:none}
 tbody tr:hover td{background:var(--bg3)}
+.tw table tbody tr.larga{background:var(--amber-bg)}tbody tr.larga td:first-child{box-shadow:inset 3px 0 0 var(--amber)}
 th.sortable{cursor:pointer;user-select:none}th.sortable:hover{color:var(--text2)}
 .mono{font-family:var(--mono);font-size:12px}.muted{color:var(--text2)}.tsm{font-size:12px}
 .badge{display:inline-flex;align-items:center;gap:4px;padding:2px 9px;border-radius:4px;font-size:11px;font-family:var(--mono);font-weight:500;white-space:nowrap}
@@ -147,6 +148,7 @@ th.sortable{cursor:pointer;user-select:none}th.sortable:hover{color:var(--text2)
 .alert{padding:11px 15px;border-radius:var(--r);font-size:13px;margin-bottom:16px;border:1px solid;display:flex;align-items:center;gap:8px}
 .al-ok{background:var(--green-bg);border-color:var(--green-b);color:var(--green)}
 .al-err{background:var(--red-bg);border-color:var(--red-b);color:var(--red)}
+.al-aviso{background:var(--amber-bg);border-color:var(--amber-b);color:var(--amber)}
 .al-fija{border-width:2px;font-size:15px;font-weight:600}
 .empty{text-align:center;padding:40px 20px;color:var(--text2)}.empty-i{font-size:32px;margin-bottom:10px;opacity:.35}.empty-t{font-size:13px}
 .modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.75);display:flex;align-items:center;justify-content:center;z-index:1000;backdrop-filter:blur(2px)}

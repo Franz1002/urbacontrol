@@ -1,5 +1,7 @@
 <?php
 class ActivosController extends Controller {
+    // Desde cuántas horas dentro se resalta un ingreso
+    private const HORAS_AVISO = 3;
     public function index(): void {
         Auth::require();
         $activos = array_merge((new IngresoTaxi())->getActivos(),(new IngresoPie())->getActivos());
@@ -7,11 +9,15 @@ class ActivosController extends Controller {
         $enAlerta=(new Alerta())->buscar(array_merge(array_column($activos,'placa'),array_column($activos,'ci')));
         foreach ($activos as &$a) {
             $valores=[Alerta::normalizar($a['placa']),Alerta::normalizar($a['ci'])];
+            $a['mins']=max(0,intdiv(time()-strtotime($a['hora_ingreso']),60));
+            $a['larga']=$a['mins']>=self::HORAS_AVISO*60;
             $a['alerta']=implode(' | ',array_column(array_filter($enAlerta,fn($x)=>in_array($x['valor'],$valores,true)),'motivo'));
         }
         unset($a);
+        $largas=count(array_filter($activos,fn($a)=>$a['larga']));
+        $horasAviso=self::HORAS_AVISO;
         $success=$_GET['ok']??''; $error=$_GET['err']??'';
-        $this->view('activos', compact('activos','success','error'));
+        $this->view('activos', compact('activos','largas','horasAviso','success','error'));
     }
     public function salida(): void {
         Auth::require();

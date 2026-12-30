@@ -2,6 +2,7 @@
 <div class="ph"><h1>Dentro ahora <span class="live-dot" style="margin-left:8px"></span></h1><p>Sin salida registrada</p></div>
 <?php if(!empty($success)): ?><div class="alert al-ok">✓ <?= htmlspecialchars($success) ?></div><?php endif; ?>
 <?php if(!empty($error)):   ?><div class="alert al-err">⚠ <?= htmlspecialchars($error) ?></div><?php endif; ?>
+<?php if($largas): ?><div class="alert al-aviso" role="status">⏱ <?= $largas===1?'1 ingreso lleva':$largas.' ingresos llevan' ?> <?= $horasAviso ?> horas o más sin registrar salida. Verifica si siguen dentro.</div><?php endif; ?>
 <div class="card">
   <div class="ch"><span class="ct">Accesos activos — <?= count($activos) ?> en total</span><a href="<?= APP_URL ?>/activos" class="btn btn-sm">↺ Actualizar</a></div>
   <div class="cb-np"><div class="tw"><table>
@@ -11,19 +12,19 @@
         <tr><td colspan="9"><div class="empty"><div class="empty-i">✓</div><div class="empty-t">No hay personas ni vehículos dentro ahora</div></div></td></tr>
       <?php else: foreach($activos as $r):
         $esTaxi=$r['tipo']==='taxi';
-        $mins=(int)floor((time()-strtotime($r['hora_ingreso']))/60);
-        $tStr=$mins<60?"{$mins}m":floor($mins/60).'h '.($mins%60).'m';
+        $mins=$r['mins']; $horas=intdiv($mins,60);
+        $tStr=$mins<60?"{$mins}m":($horas<24?$horas.'h '.($mins%60).'m':intdiv($horas,24).'d '.($horas%24).'h');
         $motivo=$esTaxi?IngresoTaxi::motivoLabel($r['motivo']):($r['motivo']?:'—');
         $incompleto=$esTaxi&&(empty($r['placa'])||empty($r['nombre'])||empty($r['ci'])||empty($r['motivo']));
       ?>
-        <tr>
+        <tr<?= $r['larga']?' class="larga"':'' ?>>
           <td><?= $esTaxi?'<span class="badge ba"><span class="bdot"></span>Taxi</span>':'<span class="badge bb"><span class="bdot"></span>A pie</span>' ?></td>
           <td><strong><?= htmlspecialchars($r['casa']) ?></strong></td>
           <td><?= htmlspecialchars($r['nombre']?:'—') ?><?php if($incompleto): ?> <span class="badge bg" style="color:var(--amber);border-color:var(--amber-b)">⚠ Incompleto</span><?php endif; ?><?php if(!empty($r['alerta'])): ?> <span class="badge br" title="<?= htmlspecialchars($r['alerta']) ?>">⚠ Alertado</span><?php endif; ?></td>
           <td class="mono tsm"><?= htmlspecialchars($esTaxi?($r['placa']??'—'):($r['ci']??'—')) ?></td>
           <td class="muted tsm"><?= htmlspecialchars($motivo) ?></td>
-          <td class="mono tsm"><?= date('H:i',strtotime($r['hora_ingreso'])) ?></td>
-          <td><span class="badge bg"><?= $tStr ?></span></td>
+          <td class="mono tsm"><?= date('d/m/Y H:i',strtotime($r['hora_ingreso'])) ?></td>
+          <td><span class="badge <?= $r['larga']?'ba':'bg' ?>" style="white-space:nowrap"><?= $r['larga']?'⏱ ':'' ?><?= $tStr ?></span></td>
           <td class="muted tsm"><?= htmlspecialchars($r['guardia']??'—') ?></td>
           <td style="display:flex;gap:6px;flex-wrap:wrap">
             <?php if($esTaxi): ?>

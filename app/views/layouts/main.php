@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title><?= $pageTitle ?? APP_NAME ?></title>
 <script>(function(){try{if(localStorage.getItem('uc_theme')==='light')document.documentElement.setAttribute('data-theme','light');}catch(e){}})();</script>
-<link rel="stylesheet" href="<?= APP_URL ?>/assets/css/app.css?v=2">
+<link rel="stylesheet" href="<?= APP_URL ?>/assets/css/app.css?v=3">
 </head>
 <body>
 <?php
