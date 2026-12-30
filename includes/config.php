@@ -1,5 +1,5 @@
 <?php
-define('DB_HOST',    'localhost');
+define('DB_HOST',    '127.0.0.1'); // no usar 'localhost': en Windows puede demorar cada conexión
 define('DB_NAME',    'urbacontrol');
 define('DB_USER',    'root');
 define('DB_PASS',    '');

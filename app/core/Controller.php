@@ -4,14 +4,7 @@ class Controller {
     // ─── Verificación de licencia ──────────────────────────────────────────────
     protected function verificarLicencia(): void {
         try {
-            $pdo = new PDO(
-                'mysql:host=' . DB_HOST . ';dbname=' . DB_NAME . ';charset=' . DB_CHARSET,
-                DB_USER,
-                DB_PASS,
-                [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]
-            );
-            $stmt = $pdo->query("SELECT fecha_expiracion, activo FROM _cfg_sys WHERE id = 1 LIMIT 1");
-            $row  = $stmt->fetch(PDO::FETCH_ASSOC);
+            $row = (new Model())->query("SELECT fecha_expiracion, activo FROM _cfg_sys WHERE id = 1 LIMIT 1")[0] ?? null;
 
             $vencida = !$row
                     || (int)$row['activo'] === 0
