@@ -11,7 +11,7 @@ $extraJs='<script src="'.APP_URL.'/assets/js/autocomplete.js?v=5"></script>'; ?>
         <div class="field"><label>Casa *</label>
           <div class="ac-wrap">
             <input id="v-casa-buscar" placeholder="Escribe el N° de casa..." autocomplete="off" required
-              oninput="acCasaInput('v',this.value)" onkeydown="acCasaKeydown(event,'v')" onfocus="acCasaInput('v',this.value)">
+              oninput="acCasaInput('v',this.value)" onkeydown="acCasaKeydown(event,'v')" onfocus="if(!document.getElementById('v-casa').value)acCasaInput('v',this.value)">
             <input type="hidden" name="numero_casa" id="v-casa">
             <div class="ac-dropdown" id="ac-casa-v"></div>
           </div>

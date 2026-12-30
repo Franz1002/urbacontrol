@@ -41,7 +41,7 @@ $extraJs = '<script src="' . APP_URL . '/assets/js/autocomplete.js?v=5"></script
             <div class="field"><label>Casa de destino *</label>
               <div class="ac-wrap">
                 <input id="t-casa-buscar" placeholder="Escribe el N° de casa..." autocomplete="off" required
-                  oninput="acCasaInput('t',this.value)" onkeydown="acCasaKeydown(event,'t')" onfocus="acCasaInput('t',this.value)">
+                  oninput="acCasaInput('t',this.value)" onkeydown="acCasaKeydown(event,'t')" onfocus="if(!document.getElementById('t-casa').value)acCasaInput('t',this.value)">
                 <input type="hidden" name="numero_casa" id="t-casa">
                 <div class="ac-dropdown" id="ac-casa-t"></div>
               </div>
@@ -139,7 +139,7 @@ $extraJs = '<script src="' . APP_URL . '/assets/js/autocomplete.js?v=5"></script
             <div class="field"><label>Casa visitada *</label>
               <div class="ac-wrap">
                 <input id="p-casa-buscar" placeholder="Escribe el N° de casa..." autocomplete="off" required
-                  oninput="acCasaInput('p',this.value)" onkeydown="acCasaKeydown(event,'p')" onfocus="acCasaInput('p',this.value)">
+                  oninput="acCasaInput('p',this.value)" onkeydown="acCasaKeydown(event,'p')" onfocus="if(!document.getElementById('p-casa').value)acCasaInput('p',this.value)">
                 <input type="hidden" name="numero_casa" id="p-casa">
                 <div class="ac-dropdown" id="ac-casa-p"></div>
               </div>
