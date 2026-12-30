@@ -56,7 +56,8 @@ class RegistroController extends Controller
             'hora_ingreso' => $horaIngreso,
             'hora_salida' => $horaSalida,
         ], Auth::user()['id']);
-        $this->redirect('/registro?ok=' . urlencode('Ingreso en taxi registrado ✓') . '&tipo=taxi');
+        $aviso = (new Alerta())->aviso([$this->post('placa'), $this->post('cedula')]);
+        $this->redirect('/registro?ok=' . urlencode('Ingreso en taxi registrado ✓') . '&tipo=taxi' . ($aviso ? '&err=' . urlencode($aviso) : ''));
     }
     public function guardarPie(): void
     {
@@ -76,6 +77,7 @@ class RegistroController extends Controller
             'hora_ingreso' => $horaIngreso,
             'hora_salida' => $horaSalida,
         ], Auth::user()['id']);
-        $this->redirect('/registro?ok=' . urlencode('Ingreso a pie registrado ✓') . '&tipo=pie');
+        $aviso = (new Alerta())->aviso([$this->post('cedula')]);
+        $this->redirect('/registro?ok=' . urlencode('Ingreso a pie registrado ✓') . '&tipo=pie' . ($aviso ? '&err=' . urlencode($aviso) : ''));
     }
 }

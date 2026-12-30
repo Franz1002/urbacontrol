@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title><?= $pageTitle ?? APP_NAME ?></title>
 <script>(function(){try{if(localStorage.getItem('uc_theme')==='light')document.documentElement.setAttribute('data-theme','light');}catch(e){}})();</script>
-<link rel="stylesheet" href="<?= APP_URL ?>/assets/css/app.css">
+<link rel="stylesheet" href="<?= APP_URL ?>/assets/css/app.css?v=2">
 </head>
 <body>
 <?php
@@ -63,6 +63,7 @@ try { $cntAct = count((new IngresoTaxi())->getActivos()) + count((new IngresoPie
       <div>
         <div class="ns-label">Administración</div>
         <a href="<?= APP_URL ?>/viviendas" class="nav-item <?= isActive('/viviendas',$current) ?>"><span class="nav-icon">⊞</span><span>Viviendas</span></a>
+        <a href="<?= APP_URL ?>/alertas"   class="nav-item <?= isActive('/alertas',$current) ?>"><span class="nav-icon">⚠</span><span>Alertas</span></a>
         <a href="<?= APP_URL ?>/usuarios"  class="nav-item <?= isActive('/usuarios',$current) ?>"><span class="nav-icon">👤</span><span>Usuarios</span></a>
         <a href="<?= APP_URL ?>/reportes"  class="nav-item <?= isActive('/reportes',$current) ?>"><span class="nav-icon">↗</span><span>Reportes</span></a>
       </div>

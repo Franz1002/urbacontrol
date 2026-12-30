@@ -4,6 +4,12 @@ class ActivosController extends Controller {
         Auth::require();
         $activos = array_merge((new IngresoTaxi())->getActivos(),(new IngresoPie())->getActivos());
         usort($activos, fn($a,$b)=>strtotime($a['hora_ingreso'])-strtotime($b['hora_ingreso']));
+        $enAlerta=(new Alerta())->buscar(array_merge(array_column($activos,'placa'),array_column($activos,'ci')));
+        foreach ($activos as &$a) {
+            $valores=[Alerta::normalizar($a['placa']),Alerta::normalizar($a['ci'])];
+            $a['alerta']=implode(' | ',array_column(array_filter($enAlerta,fn($x)=>in_array($x['valor'],$valores,true)),'motivo'));
+        }
+        unset($a);
         $success=$_GET['ok']??''; $error=$_GET['err']??'';
         $this->view('activos', compact('activos','success','error'));
     }
@@ -30,6 +36,7 @@ class ActivosController extends Controller {
             'motivo' => $this->post('motivo'),
             'observaciones' => $this->post('observaciones'),
         ]);
-        $this->redirect('/activos?ok='.urlencode('Datos actualizados ✓'));
+        $aviso=(new Alerta())->aviso([$this->post('placa'),$this->post('cedula')]);
+        $this->redirect('/activos?ok='.urlencode('Datos actualizados ✓').($aviso?'&err='.urlencode($aviso):''));
     }
 }

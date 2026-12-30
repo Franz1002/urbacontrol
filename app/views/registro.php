@@ -1,7 +1,7 @@
 <?php
 $pageTitle = 'Registrar — ' . APP_NAME;
 $pageSlug = 'registro';
-$extraJs = '<script src="' . APP_URL . '/assets/js/autocomplete.js?v=2"></script>';
+$extraJs = '<script src="' . APP_URL . '/assets/js/autocomplete.js?v=3"></script><script src="' . APP_URL . '/assets/js/alertas.js"></script>';
 ?>
 <div class="ph">
   <h1>Registrar ingreso</h1>
@@ -20,6 +20,7 @@ $extraJs = '<script src="' . APP_URL . '/assets/js/autocomplete.js?v=2"></script
     <div class="card">
       <div class="ch"><span class="ct">Vehículo y conductor</span></div>
       <div class="cb">
+        <div id="t-alerta" class="alert al-err al-fija" role="alert" style="display:none"></div>
         <div class="alert" style="background:var(--blue-bg);border-color:var(--blue-b);color:var(--text2);font-size:12px;margin-bottom:12px;align-items:flex-start">
           <span>💡</span>
           <span>Solo la <strong>casa de destino</strong> es obligatoria. Podés registrar el ingreso al instante y completar los demás datos después, desde <strong>Dentro Ahora</strong>.</span>
@@ -112,6 +113,7 @@ $extraJs = '<script src="' . APP_URL . '/assets/js/autocomplete.js?v=2"></script
     <div class="card">
       <div class="ch"><span class="ct">Datos del visitante</span></div>
       <div class="cb">
+        <div id="p-alerta" class="alert al-err al-fija" role="alert" style="display:none"></div>
         <div class="fsec">
           <div class="fst">Identificación</div>
           <div class="g3">

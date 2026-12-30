@@ -61,7 +61,7 @@ function acPieKeydown(e,tipo){
   else if(e.key==='Enter'&&acPieIdx[tipo]>=0){fillPie(acPieIdx[tipo],tipo);e.preventDefault();}
   else if(e.key==='Escape')acClose(dropId);
 }
-function setAcField(id,val){const el=document.getElementById(id);if(!el)return;el.value=val;el.classList.add('ac-filled');el.classList.remove('ac-edited');el.addEventListener('input',function o(){el.classList.remove('ac-filled');el.classList.add('ac-edited');el.removeEventListener('input',o);});}
+function setAcField(id,val){const el=document.getElementById(id);if(!el)return;el.value=val;el.classList.add('ac-filled');el.classList.remove('ac-edited');el.addEventListener('input',function o(){el.classList.remove('ac-filled');el.classList.add('ac-edited');el.removeEventListener('input',o);});el.dispatchEvent(new Event('ac-fill'));}
 function acClose(id){const dd=document.getElementById(id);if(dd)dd.classList.remove('open');}
 function acHl(dropId,idx){document.querySelectorAll(`#${dropId} .ac-item`).forEach((el,i)=>el.classList.toggle('ac-sel',i===idx));}
 function markEdited(id){const el=document.getElementById(id);if(el&&el.classList.contains('ac-filled')){el.classList.remove('ac-filled');el.classList.add('ac-edited');}}

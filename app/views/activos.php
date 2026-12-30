@@ -1,4 +1,4 @@
-<?php $pageTitle='Dentro Ahora — '.APP_NAME; $pageSlug='activos'; $extraJs='<script src="'.APP_URL.'/assets/js/autocomplete.js?v=2"></script>'; ?>
+<?php $pageTitle='Dentro Ahora — '.APP_NAME; $pageSlug='activos'; $extraJs='<script src="'.APP_URL.'/assets/js/autocomplete.js?v=3"></script><script src="'.APP_URL.'/assets/js/alertas.js"></script>'; ?>
 <div class="ph"><h1>Dentro ahora <span class="live-dot" style="margin-left:8px"></span></h1><p>Sin salida registrada</p></div>
 <?php if(!empty($success)): ?><div class="alert al-ok">✓ <?= htmlspecialchars($success) ?></div><?php endif; ?>
 <?php if(!empty($error)):   ?><div class="alert al-err">⚠ <?= htmlspecialchars($error) ?></div><?php endif; ?>
@@ -19,7 +19,7 @@
         <tr>
           <td><?= $esTaxi?'<span class="badge ba"><span class="bdot"></span>Taxi</span>':'<span class="badge bb"><span class="bdot"></span>A pie</span>' ?></td>
           <td><strong><?= htmlspecialchars($r['casa']) ?></strong></td>
-          <td><?= htmlspecialchars($r['nombre']?:'—') ?><?php if($incompleto): ?> <span class="badge bg" style="color:var(--amber);border-color:var(--amber-b)">⚠ Incompleto</span><?php endif; ?></td>
+          <td><?= htmlspecialchars($r['nombre']?:'—') ?><?php if($incompleto): ?> <span class="badge bg" style="color:var(--amber);border-color:var(--amber-b)">⚠ Incompleto</span><?php endif; ?><?php if(!empty($r['alerta'])): ?> <span class="badge br" title="<?= htmlspecialchars($r['alerta']) ?>">⚠ Alertado</span><?php endif; ?></td>
           <td class="mono tsm"><?= htmlspecialchars($esTaxi?($r['placa']??'—'):($r['ci']??'—')) ?></td>
           <td class="muted tsm"><?= htmlspecialchars($motivo) ?></td>
           <td class="mono tsm"><?= date('H:i',strtotime($r['hora_ingreso'])) ?></td>
@@ -54,6 +54,7 @@
     <div class="modal-body">
       <form method="POST" action="<?= APP_URL ?>/activos/editar-taxi">
         <input type="hidden" name="id" id="et-id">
+        <div id="et-alerta" class="alert al-err al-fija" role="alert" style="display:none"></div>
         <div class="g2">
           <div class="field">
             <label>Placa / Cédula</label>
@@ -118,6 +119,7 @@ function abrirEditarTaxi(d){
   document.getElementById('et-observaciones').value=d.observaciones||'';
   document.getElementById('et-empresa').value=d.empresa||'';
   document.getElementById('et-motivo').value=d.motivo||'';
+  alertaRevisar('et',0);
   openModal('modal-edit-taxi');
 }
 let acReloadTimer=setTimeout(()=>window.location.reload(),120000);

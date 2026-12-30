@@ -43,6 +43,13 @@ $router->post('/viviendas/crear',    'ViviendasController', 'crear');
 $router->post('/viviendas/editar',   'ViviendasController', 'editar');
 $router->post('/viviendas/eliminar', 'ViviendasController', 'eliminar');
 
+// Alertas (admin; verificar lo usa el guardia)
+$router->get('/alertas',           'AlertasController', 'index');
+$router->get('/alertas/verificar', 'AlertasController', 'verificar');
+$router->post('/alertas/crear',    'AlertasController', 'crear');
+$router->post('/alertas/toggle',   'AlertasController', 'toggleActivo');
+$router->post('/alertas/eliminar', 'AlertasController', 'eliminar');
+
 // Usuarios (admin)
 $router->get('/usuarios',           'UsuariosController', 'index');
 $router->post('/usuarios/crear',    'UsuariosController', 'crear');
