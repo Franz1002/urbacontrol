@@ -1,5 +1,9 @@
-<?php $pageTitle='Panel — '.APP_NAME; $pageSlug='dashboard'; ?>
-<div class="ph"><h1>Panel principal</h1><p><?= date('l, d \d\e F \d\e Y') ?> — <?= URB_NOMBRE ?></p></div>
+<?php $pageTitle='Panel — '.APP_NAME; $pageSlug='dashboard';
+$dias=['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'];
+$meses=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+$fechaHoy=$dias[(int)date('w')].', '.date('j').' de '.$meses[(int)date('n')-1].' de '.date('Y');
+?>
+<div class="ph"><h1>Panel principal</h1><p><?= $fechaHoy ?> — <?= URB_NOMBRE ?></p></div>
 <div class="metrics">
   <div class="metric m-blue"><div class="ml">Ingresos hoy</div><div class="mv"><?= $totalHoy ?></div><div class="ms">registros del día</div></div>
   <div class="metric m-amber"><div class="ml">En taxi</div><div class="mv"><?= $taxiHoy ?></div><div class="ms">vehículos hoy</div></div>
