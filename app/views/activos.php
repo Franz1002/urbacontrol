@@ -1,4 +1,4 @@
-<?php $pageTitle='Dentro Ahora — '.APP_NAME; $pageSlug='activos'; $extraJs='<script src="'.APP_URL.'/assets/js/autocomplete.js?v=4"></script><script src="'.APP_URL.'/assets/js/alertas.js"></script>'; ?>
+<?php $pageTitle='Dentro Ahora — '.APP_NAME; $pageSlug='activos'; $extraJs='<script src="'.APP_URL.'/assets/js/autocomplete.js?v=5"></script><script src="'.APP_URL.'/assets/js/alertas.js"></script>'; ?>
 <div class="ph"><h1>Dentro ahora <span class="live-dot" style="margin-left:8px"></span></h1><p>Sin salida registrada</p></div>
 <?php if(!empty($success)): ?><div class="alert al-ok">✓ <?= htmlspecialchars($success) ?></div><?php endif; ?>
 <?php if(!empty($error)):   ?><div class="alert al-err">⚠ <?= htmlspecialchars($error) ?></div><?php endif; ?>

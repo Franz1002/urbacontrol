@@ -56,6 +56,7 @@ class RegistroController extends Controller
             'hora_ingreso' => $horaIngreso,
             'hora_salida' => $horaSalida,
         ], Auth::user()['id']);
+        (new Visita())->marcarIngreso($this->post('numero_casa'), $horaIngreso ?? date('Y-m-d H:i:s'), (int)$this->post('visita_id'), '', $this->post('cedula'), $this->post('placa'));
         $aviso = (new Alerta())->aviso([$this->post('placa'), $this->post('cedula')]);
         $this->redirect('/registro?ok=' . urlencode('Ingreso en taxi registrado ✓') . '&tipo=taxi' . ($aviso ? '&err=' . urlencode($aviso) : ''));
     }
@@ -77,6 +78,7 @@ class RegistroController extends Controller
             'hora_ingreso' => $horaIngreso,
             'hora_salida' => $horaSalida,
         ], Auth::user()['id']);
+        (new Visita())->marcarIngreso($this->post('numero_casa'), $horaIngreso ?? date('Y-m-d H:i:s'), (int)$this->post('visita_id'), $visitante, $this->post('cedula'), '');
         $aviso = (new Alerta())->aviso([$this->post('cedula')]);
         $this->redirect('/registro?ok=' . urlencode('Ingreso a pie registrado ✓') . '&tipo=pie' . ($aviso ? '&err=' . urlencode($aviso) : ''));
     }

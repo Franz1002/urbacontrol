@@ -43,6 +43,12 @@ $router->post('/viviendas/crear',    'ViviendasController', 'crear');
 $router->post('/viviendas/editar',   'ViviendasController', 'editar');
 $router->post('/viviendas/eliminar', 'ViviendasController', 'eliminar');
 
+// Visitas autorizadas
+$router->get('/visitas',           'VisitasController', 'index');
+$router->get('/visitas/vigentes',  'VisitasController', 'vigentes');
+$router->post('/visitas/crear',    'VisitasController', 'crear');
+$router->post('/visitas/cancelar', 'VisitasController', 'cancelar');
+
 // Alertas (admin; verificar lo usa el guardia)
 $router->get('/alertas',           'AlertasController', 'index');
 $router->get('/alertas/verificar', 'AlertasController', 'verificar');

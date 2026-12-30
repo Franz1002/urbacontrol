@@ -1,7 +1,7 @@
 <?php
 $pageTitle = 'Registrar — ' . APP_NAME;
 $pageSlug = 'registro';
-$extraJs = '<script src="' . APP_URL . '/assets/js/autocomplete.js?v=4"></script><script src="' . APP_URL . '/assets/js/alertas.js"></script>';
+$extraJs = '<script src="' . APP_URL . '/assets/js/autocomplete.js?v=5"></script><script src="' . APP_URL . '/assets/js/alertas.js"></script><script src="' . APP_URL . '/assets/js/visitas.js"></script>';
 ?>
 <div class="ph">
   <h1>Registrar ingreso</h1>
@@ -48,6 +48,8 @@ $extraJs = '<script src="' . APP_URL . '/assets/js/autocomplete.js?v=4"></script
             </div>
           </div>
           <div id="t-contacto" class="contacto" style="display:none"></div>
+          <input type="hidden" name="visita_id" id="t-visita">
+          <div id="t-visitas" class="visitas" style="display:none"></div>
         </div>
         <div class="fsec">
           <div class="fst">Conductor</div>
@@ -144,6 +146,8 @@ $extraJs = '<script src="' . APP_URL . '/assets/js/autocomplete.js?v=4"></script
             </div>
           </div>
           <div id="p-contacto" class="contacto" style="display:none"></div>
+          <input type="hidden" name="visita_id" id="p-visita">
+          <div id="p-visitas" class="visitas" style="display:none"></div>
         </div>
         <div class="fsec">
           <div class="fst">Visita</div>

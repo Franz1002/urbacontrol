@@ -69,7 +69,7 @@ let acCasaData=[],acCasaIdx={};
 function acCasaInput(prefix,val){
   const dropId='ac-casa-'+prefix;
   const hidden=document.getElementById(prefix+'-casa');
-  if(hidden)hidden.value='';
+  if(hidden){hidden.value='';hidden.dispatchEvent(new Event('ac-fill'));}
   const cont=document.getElementById(prefix+'-contacto');if(cont)cont.style.display='none';
   const q=val.trim().toLowerCase();
   if(!q||typeof CASAS==='undefined'){acClose(dropId);return;}
@@ -88,6 +88,7 @@ function selCasa(prefix,i){
   if(visible){visible.value=c.numero+(c.propietario?' — '+c.propietario:'');visible.classList.add('ac-filled');visible.classList.remove('ac-edited');}
   acClose('ac-casa-'+prefix);
   mostrarContacto(prefix,c);
+  if(hidden)hidden.dispatchEvent(new Event('ac-fill'));
 }
 /* Contacto del propietario: llamar o pedir autorización por WhatsApp */
 function numeroWhatsApp(tel){

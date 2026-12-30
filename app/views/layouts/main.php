@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title><?= $pageTitle ?? APP_NAME ?></title>
 <script>(function(){try{if(localStorage.getItem('uc_theme')==='light')document.documentElement.setAttribute('data-theme','light');}catch(e){}})();</script>
-<link rel="stylesheet" href="<?= APP_URL ?>/assets/css/app.css?v=4">
+<link rel="stylesheet" href="<?= APP_URL ?>/assets/css/app.css?v=5">
 </head>
 <body>
 <?php
@@ -52,6 +52,7 @@ try { $cntAct = count((new IngresoTaxi())->getActivos()) + count((new IngresoPie
         <div class="ns-label">Principal</div>
         <a href="<?= APP_URL ?>/dashboard" class="nav-item <?= isActive('/dashboard',$current) ?>"><span class="nav-icon">◉</span><span>Panel</span></a>
         <a href="<?= APP_URL ?>/registro"  class="nav-item <?= isActive('/registro',$current) ?>"><span class="nav-icon">＋</span><span>Registrar</span></a>
+        <a href="<?= APP_URL ?>/visitas"   class="nav-item <?= isActive('/visitas',$current) ?>"><span class="nav-icon">✓</span><span>Visitas</span></a>
         <a href="<?= APP_URL ?>/activos"   class="nav-item <?= isActive('/activos',$current) ?>">
           <span class="nav-icon">◎</span><span>Dentro ahora</span>
           <?php if($cntAct>0): ?><span class="nav-badge"><?= $cntAct ?></span><?php endif; ?>
