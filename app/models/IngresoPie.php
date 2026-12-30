@@ -31,6 +31,8 @@ class IngresoPie extends Model {
         );
     }
     public function filtrar(array $f): array {
+        // Los ingresos a pie no tienen placa: si se filtra por placa, no corresponde ninguno
+        if (!empty($f['placa'])) return [];
         $w = ['1=1']; $p = [];
         if (!empty($f['casa']))   { $w[]='p.numero_casa=?';           $p[]=$f['casa']; }
         if (!empty($f['nombre'])) { $w[]='p.nombre_visitante LIKE ?'; $p[]="%{$f['nombre']}%"; }
