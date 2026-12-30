@@ -70,6 +70,7 @@ function acCasaInput(prefix,val){
   const dropId='ac-casa-'+prefix;
   const hidden=document.getElementById(prefix+'-casa');
   if(hidden)hidden.value='';
+  const cont=document.getElementById(prefix+'-contacto');if(cont)cont.style.display='none';
   const q=val.trim().toLowerCase();
   if(!q||typeof CASAS==='undefined'){acClose(dropId);return;}
   const matches=CASAS.filter(c=>c.numero.toLowerCase().includes(q)||(c.propietario||'').toLowerCase().includes(q)).slice(0,8);
@@ -86,6 +87,36 @@ function selCasa(prefix,i){
   if(hidden)hidden.value=c.numero;
   if(visible){visible.value=c.numero+(c.propietario?' — '+c.propietario:'');visible.classList.add('ac-filled');visible.classList.remove('ac-edited');}
   acClose('ac-casa-'+prefix);
+  mostrarContacto(prefix,c);
+}
+/* Contacto del propietario: llamar o pedir autorización por WhatsApp */
+function numeroWhatsApp(tel){
+  const n=String(tel||'').replace(/\D/g,'').replace(/^00/,'');
+  if(/^[67]\d{7}$/.test(n))return '591'+n; // celular boliviano
+  return /^\d{10,15}$/.test(n)?n:'';       // ya trae código de país; los fijos no tienen WhatsApp
+}
+function mensajeVisita(prefix,c){
+  const val=id=>(document.getElementById(prefix+id)?.value||'').trim();
+  let quien=val('-nombre-visitante')||'Una visita';
+  if(prefix==='t'){
+    const m=document.getElementById('t-motivo');
+    quien='Un vehículo'+(val('-placa')?' con placa '+val('-placa'):'')+(m&&m.value&&m.value!=='otro'?' ('+m.selectedOptions[0].text.trim()+')':'');
+  }
+  return `Hola${c.propietario?' '+c.propietario:''}, le escribimos de la portería de ${URB_NOMBRE}. ${quien} está en la entrada y se dirige a su casa ${c.numero}. ¿Autoriza el ingreso?`;
+}
+function mostrarContacto(prefix,c){
+  const caja=document.getElementById(prefix+'-contacto');if(!caja)return;
+  const tel=String(c.telefono||'').trim(),wa=numeroWhatsApp(tel);
+  caja.innerHTML=`<span>🏠 <strong>${esc(c.propietario||'Sin propietario asignado')}</strong></span>`+(tel
+    ?`<strong class="mono contacto-tel">${esc(tel)}</strong><a class="btn btn-sm" href="tel:${esc(wa?'+'+wa:tel.replace(/[^\d+]/g,''))}">📞 Llamar</a>`
+    :'<span class="muted">Sin teléfono registrado</span>');
+  if(wa){
+    const a=document.createElement('a');a.className='btn btn-sm btn-green';a.target='_blank';a.rel='noopener noreferrer';a.textContent='💬 WhatsApp';
+    // El mensaje se arma al hacer clic, con lo que el guardia ya haya escrito
+    const armar=()=>{a.href='https://wa.me/'+wa+'?text='+encodeURIComponent(mensajeVisita(prefix,c));};
+    armar();a.addEventListener('click',armar);caja.appendChild(a);
+  }
+  caja.style.display='flex';
 }
 function acCasaKeydown(e,prefix){
   const dropId='ac-casa-'+prefix;

@@ -149,6 +149,8 @@ th.sortable{cursor:pointer;user-select:none}th.sortable:hover{color:var(--text2)
 .al-ok{background:var(--green-bg);border-color:var(--green-b);color:var(--green)}
 .al-err{background:var(--red-bg);border-color:var(--red-b);color:var(--red)}
 .al-aviso{background:var(--amber-bg);border-color:var(--amber-b);color:var(--amber)}
+.contacto{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-top:12px;padding:10px 14px;border:1px solid var(--border);border-radius:var(--r);background:var(--bg3);font-size:13px}
+.contacto-tel{font-size:16px}
 .al-fija{border-width:2px;font-size:15px;font-weight:600}
 .empty{text-align:center;padding:40px 20px;color:var(--text2)}.empty-i{font-size:32px;margin-bottom:10px;opacity:.35}.empty-t{font-size:13px}
 .modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.75);display:flex;align-items:center;justify-content:center;z-index:1000;backdrop-filter:blur(2px)}

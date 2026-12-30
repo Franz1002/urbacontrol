@@ -1,7 +1,7 @@
 <?php
 $pageTitle = 'Registrar — ' . APP_NAME;
 $pageSlug = 'registro';
-$extraJs = '<script src="' . APP_URL . '/assets/js/autocomplete.js?v=3"></script><script src="' . APP_URL . '/assets/js/alertas.js"></script>';
+$extraJs = '<script src="' . APP_URL . '/assets/js/autocomplete.js?v=4"></script><script src="' . APP_URL . '/assets/js/alertas.js"></script>';
 ?>
 <div class="ph">
   <h1>Registrar ingreso</h1>
@@ -47,6 +47,7 @@ $extraJs = '<script src="' . APP_URL . '/assets/js/autocomplete.js?v=3"></script
               </div>
             </div>
           </div>
+          <div id="t-contacto" class="contacto" style="display:none"></div>
         </div>
         <div class="fsec">
           <div class="fst">Conductor</div>
@@ -142,6 +143,7 @@ $extraJs = '<script src="' . APP_URL . '/assets/js/autocomplete.js?v=3"></script
               </div>
             </div>
           </div>
+          <div id="p-contacto" class="contacto" style="display:none"></div>
         </div>
         <div class="fsec">
           <div class="fst">Visita</div>
@@ -188,7 +190,8 @@ $extraJs = '<script src="' . APP_URL . '/assets/js/autocomplete.js?v=3"></script
 
 <?php endif; ?>
   <script>
-    const CASAS = <?= json_encode(array_map(fn($c) => ['numero' => $c['numero'], 'propietario' => $c['propietario'] ?? ''], $casas), JSON_HEX_TAG) ?>;
+    const CASAS = <?= json_encode(array_map(fn($c) => ['numero' => $c['numero'], 'propietario' => $c['propietario'] ?? '', 'telefono' => $c['telefono'] ?? ''], $casas), JSON_HEX_TAG) ?>;
+    const URB_NOMBRE = <?= json_encode(URB_NOMBRE, JSON_HEX_TAG) ?>;
     function toggleManual(prefix) {
       const box = document.getElementById(prefix + '-manual');
       const fields = document.getElementById(prefix + '-manual-fields');

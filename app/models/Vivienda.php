@@ -9,7 +9,7 @@ class Vivienda extends Model {
         );
     }
     public function getNumeros(): array {
-        return $this->query('SELECT numero,propietario FROM viviendas ORDER BY numero');
+        return $this->query('SELECT numero,propietario,telefono FROM viviendas ORDER BY numero');
     }
     public function create(string $numero, string $prop, string $tel): int {
         return $this->execute('INSERT INTO viviendas (numero,propietario,telefono) VALUES (?,?,?)', [$numero,$prop,$tel]);
