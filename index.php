@@ -49,6 +49,11 @@ $router->get('/visitas/vigentes',  'VisitasController', 'vigentes');
 $router->post('/visitas/crear',    'VisitasController', 'crear');
 $router->post('/visitas/cancelar', 'VisitasController', 'cancelar');
 
+// Cambio de turno
+$router->get('/turno',           'TurnoController', 'index');
+$router->post('/turno/entregar', 'TurnoController', 'entregar');
+$router->post('/turno/recibir',  'TurnoController', 'recibir');
+
 // Alertas (admin; verificar lo usa el guardia)
 $router->get('/alertas',           'AlertasController', 'index');
 $router->get('/alertas/verificar', 'AlertasController', 'verificar');

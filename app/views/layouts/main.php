@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title><?= $pageTitle ?? APP_NAME ?></title>
 <script>(function(){try{if(localStorage.getItem('uc_theme')==='light')document.documentElement.setAttribute('data-theme','light');}catch(e){}})();</script>
-<link rel="stylesheet" href="<?= APP_URL ?>/assets/css/app.css?v=5">
+<link rel="stylesheet" href="<?= APP_URL ?>/assets/css/app.css?v=6">
 </head>
 <body>
 <?php
@@ -59,6 +59,7 @@ try { $cntAct = count((new IngresoTaxi())->getActivos()) + count((new IngresoPie
         </a>
         <a href="<?= APP_URL ?>/historial" class="nav-item <?= isActive('/historial',$current) ?>"><span class="nav-icon">≡</span><span>Historial</span></a>
         <a href="<?= APP_URL ?>/buscar"    class="nav-item <?= isActive('/buscar',$current) ?>"><span class="nav-icon">⌕</span><span>Buscar</span></a>
+        <a href="<?= APP_URL ?>/turno"     class="nav-item <?= isActive('/turno',$current) ?>"><span class="nav-icon">⇄</span><span>Cambio de turno</span></a>
       </div>
       <?php if($isAdmin): ?>
       <div>
@@ -72,6 +73,9 @@ try { $cntAct = count((new IngresoTaxi())->getActivos()) + count((new IngresoPie
       <div class="sb-footer"><?= htmlspecialchars($user['nombre']) ?><br><?= $user['rol'] ?><br><?= date('d/m/Y') ?></div>
     </div>
     <div class="main">
+      <?php if(!$isAdmin&&!str_starts_with($current,'/turno')&&($turnoPend=(new Turno())->aviso($user['id']))): ?>
+        <div class="alert al-aviso">📋 <span><strong><?= htmlspecialchars($turnoPend['entrega_nombre']) ?></strong> te dejó el turno (<?= date('d/m H:i',strtotime($turnoPend['entregado_en'])) ?>).</span> <a class="btn btn-sm" href="<?= APP_URL ?>/turno">Ver novedades y recibir</a></div>
+      <?php endif; ?>
       <?php require $content; ?>
     </div>
   </div>

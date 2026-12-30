@@ -1,7 +1,7 @@
 <?php
 class ActivosController extends Controller {
     // Desde cuántas horas dentro se resalta un ingreso
-    private const HORAS_AVISO = 3;
+    public const HORAS_AVISO = 3;
     public function index(): void {
         Auth::require();
         $activos = array_merge((new IngresoTaxi())->getActivos(),(new IngresoPie())->getActivos());

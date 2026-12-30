@@ -90,6 +90,21 @@ CREATE TABLE IF NOT EXISTS visitas (
   INDEX idx_fechas (hasta, desde)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
+CREATE TABLE IF NOT EXISTS turnos (
+  id              INT AUTO_INCREMENT PRIMARY KEY,
+  entregado_por   INT NULL,
+  entrega_nombre  VARCHAR(100) NOT NULL,
+  desde           DATETIME NOT NULL,
+  entregado_en    DATETIME NOT NULL,
+  novedades       TEXT NOT NULL,
+  resumen         MEDIUMTEXT NOT NULL,
+  recibido_por    INT NULL,
+  recibe_nombre   VARCHAR(100) NULL,
+  recibido_en     DATETIME NULL,
+  FOREIGN KEY (entregado_por) REFERENCES usuarios(id) ON DELETE SET NULL,
+  FOREIGN KEY (recibido_por)  REFERENCES usuarios(id) ON DELETE SET NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
 -- ── DATOS INICIALES ───────────────────────────────────────
 -- IMPORTANTE: Ejecuta setup.php después de importar este SQL
 -- para generar las contraseñas correctamente.

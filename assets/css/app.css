@@ -154,6 +154,12 @@ th.sortable{cursor:pointer;user-select:none}th.sortable:hover{color:var(--text2)
 .visitas-t{font-weight:600;color:var(--green);margin-bottom:4px}
 .visita{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:6px 0}
 .visita .badge{white-space:normal}
+.turno-nums{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:13px;color:var(--text2)}.turno-nums strong{color:var(--text);font-size:16px}
+.turno-t{font-weight:600;font-size:13px;margin:12px 0 4px}
+.turno-l{margin:0;padding-left:18px;font-size:13px;line-height:1.7;max-height:260px;overflow-y:auto}
+.turno-nov{margin:8px 0 12px;padding:10px 14px;border-left:3px solid var(--accent);background:var(--bg3);border-radius:var(--r);font-size:14px;overflow-wrap:anywhere}
+.turno-bloque+.turno-bloque{margin-top:16px;padding-top:12px;border-top:1px solid var(--border)}
+.turno-det{margin-top:6px}.turno-det summary{cursor:pointer;color:var(--accent);font-size:12px}
 .contacto-tel{font-size:16px}
 .al-fija{border-width:2px;font-size:15px;font-weight:600}
 .empty{text-align:center;padding:40px 20px;color:var(--text2)}.empty-i{font-size:32px;margin-bottom:10px;opacity:.35}.empty-t{font-size:13px}
