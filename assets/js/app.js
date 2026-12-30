@@ -57,7 +57,10 @@ function applyTableLabels(){
   });
 }
 let tlTimer=null;
-const tlObserver=new MutationObserver(()=>{clearTimeout(tlTimer);tlTimer=setTimeout(applyTableLabels,50);});
+const tlObserver=new MutationObserver(cambios=>{
+  if(cambios.every(c=>c.target.id==='clock'))return; // el reloj cambia cada segundo: no reprocesar las tablas
+  clearTimeout(tlTimer);tlTimer=setTimeout(applyTableLabels,50);
+});
 document.addEventListener('click',e=>{if(e.target.classList.contains('modal-overlay'))e.target.style.display='none';});
 document.addEventListener('DOMContentLoaded',()=>{
   startClock();applyThemeIcon();applyTableLabels();
