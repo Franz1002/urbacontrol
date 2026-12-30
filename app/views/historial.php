@@ -1,5 +1,5 @@
 <?php $pageTitle='Historial — '.APP_NAME; $pageSlug='historial'; ?>
-<div class="ph"><h1>Historial de accesos</h1><p><?= count($registros) ?> resultado(s)</p></div>
+<div class="ph"><h1>Historial de accesos</h1><p><?= $total ?> resultado(s)</p></div>
 <?php if(!empty($success)): ?><div class="alert al-ok">✓ <?= htmlspecialchars($success) ?></div><?php endif; ?>
 <form method="GET" action="<?= APP_URL ?>/historial">
   <div class="card" style="margin-bottom:16px">
@@ -26,7 +26,7 @@
   </div>
 </form>
 <div class="card">
-  <div class="ch"><span class="ct">Registros</span><span class="badge bgr"><?= count($registros) ?></span></div>
+  <div class="ch"><span class="ct">Registros</span><span class="badge bgr"><?= $total ?></span></div>
   <div class="cb-np"><div class="tw"><table>
     <thead><tr><th>Fecha/Hora</th><th>Tipo</th><th>Casa</th><th>Persona</th><th>CI</th><th>Placa</th><th>Motivo</th><th>Salida</th><th>Estado</th><th>Guardia</th><th></th></tr></thead>
     <tbody>
@@ -50,6 +50,7 @@
           <td><?php if($activo): ?>
             <form method="POST" action="<?= APP_URL ?>/historial/salida" style="display:inline">
               <input type="hidden" name="id" value="<?= $r['id'] ?>"><input type="hidden" name="tipo" value="<?= $r['tipo'] ?>">
+              <input type="hidden" name="volver" value="<?= htmlspecialchars($enlace($pag)) ?>">
               <button type="submit" class="btn btn-green btn-xs">Salida</button>
             </form>
           <?php endif; ?></td>
@@ -57,4 +58,13 @@
       <?php endforeach; endif; ?>
     </tbody>
   </table></div></div>
+  <?php if($paginas>1): ?>
+  <div class="pag-wrap">
+    <div class="pag-info">Página <?= $pag ?> de <?= $paginas ?></div>
+    <div style="display:flex;gap:8px">
+      <?php if($pag>1): ?><a class="btn btn-sm" href="<?= APP_URL ?>/historial?<?= htmlspecialchars($enlace($pag-1)) ?>">← Anterior</a><?php endif; ?>
+      <?php if($pag<$paginas): ?><a class="btn btn-sm" href="<?= APP_URL ?>/historial?<?= htmlspecialchars($enlace($pag+1)) ?>">Siguiente →</a><?php endif; ?>
+    </div>
+  </div>
+  <?php endif; ?>
 </div>
