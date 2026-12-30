@@ -8,7 +8,7 @@ class UsuariosController extends Controller {
     }
     public function crear(): void {
         Auth::requireAdmin();
-        $nombre=$this->post('nombre'); $usuario=$this->post('usuario');
+        $nombre=$this->nombrePropio($this->post('nombre')); $usuario=$this->post('usuario');
         $password=$_POST['password']??''; $rol=$this->post('rol');
         if(!$nombre||!$usuario||!$password) $this->redirect('/usuarios?err='.urlencode('Todos los campos son obligatorios.'));
         if(strlen($password)<4) $this->redirect('/usuarios?err='.urlencode('Contraseña mínimo 4 caracteres.'));
@@ -20,7 +20,7 @@ class UsuariosController extends Controller {
     }
     public function editar(): void {
         Auth::requireAdmin();
-        $id=(int)($_POST['id']??0); $nombre=$this->post('nombre'); $rol=$this->post('rol');
+        $id=(int)($_POST['id']??0); $nombre=$this->nombrePropio($this->post('nombre')); $rol=$this->post('rol');
         if(!$id||!$nombre) $this->redirect('/usuarios?err='.urlencode('Datos inválidos.'));
         (new Usuario())->update($id,$nombre,$rol);
         $this->redirect('/usuarios?ok='.urlencode('Usuario actualizado ✓'));

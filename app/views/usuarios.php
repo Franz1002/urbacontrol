@@ -150,12 +150,6 @@ $cuId = Auth::user()['id']; ?>
 </div>
 
 <script>
-  function capitalizar(input) {
-    input.value = input.value
-      .toLowerCase()
-      .replace(/\b\w/g, letra => letra.toUpperCase());
-  }
-
   function openPassModal(id, nombre) {
     document.getElementById('pass-id').value = id;
     document.getElementById('pass-nombre').textContent = nombre;

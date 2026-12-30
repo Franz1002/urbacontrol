@@ -75,7 +75,7 @@ try { $cntAct = count((new IngresoTaxi())->getActivos()) + count((new IngresoPie
   </div>
 </div>
 <script>const APP_URL='<?= APP_URL ?>';const CU_NOMBRE='<?= htmlspecialchars($user['nombre']) ?>';</script>
-<script src="<?= APP_URL ?>/assets/js/app.js"></script>
+<script src="<?= APP_URL ?>/assets/js/app.js?v=2"></script>
 <?php if(!empty($extraJs)) echo $extraJs; ?>
 </body>
 </html>

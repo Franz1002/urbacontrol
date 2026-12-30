@@ -41,9 +41,9 @@ class RegistroController extends Controller
         if (!empty($_POST['motivo']) && !in_array($_POST['motivo'], $motivos))
             $this->redirect('/registro?err=' . urlencode('Motivo no válido.') . '&tipo=taxi');
         [$horaIngreso, $horaSalida] = $this->horasManuales('taxi');
-        $color = $this->post('color') ? ucwords(strtolower($this->post('color'))) : null;
-        $nombre = $this->post('nombre_conductor') ? ucwords(strtolower($this->post('nombre_conductor'))) : null;
-        $empresa = $this->post('empresa') ? ucwords(strtolower($this->post('empresa'))) : null;
+        $color = $this->nombrePropio($this->post('color')) ?: null;
+        $nombre = $this->nombrePropio($this->post('nombre_conductor')) ?: null;
+        $empresa = $this->nombrePropio($this->post('empresa')) ?: null;
         (new IngresoTaxi())->create([
             'numero_casa' => $this->post('numero_casa'),
             'placa' => $this->post('placa'),
@@ -64,8 +64,8 @@ class RegistroController extends Controller
         if (empty($_POST['numero_casa']) || empty($_POST['nombre_visitante']))
             $this->redirect('/registro?err=' . urlencode('Casa y nombre son obligatorios.') . '&tipo=pie');
         [$horaIngreso, $horaSalida] = $this->horasManuales('pie');
-        $visitante = ucwords(strtolower($this->post('nombre_visitante')));
-        $autorizado = ucwords(strtolower($this->post('autorizado_por')));
+        $visitante = $this->nombrePropio($this->post('nombre_visitante'));
+        $autorizado = $this->nombrePropio($this->post('autorizado_por'));
         (new IngresoPie())->create([
             'numero_casa' => $this->post('numero_casa'),
             'nombre_visitante'=>$visitante,

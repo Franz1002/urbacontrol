@@ -123,12 +123,6 @@ $pageSlug = 'viviendas'; ?>
 </div>
 
 <script>
-  function capitalizar(input) {
-    input.value = input.value
-      .toLowerCase()
-      .replace(/\b\w/g, letra => letra.toUpperCase());
-  }
-
   function soloNumeros(input) {
     input.value = input.value.replace(/[^0-9]/g, '');
   }

@@ -23,10 +23,10 @@ class ActivosController extends Controller {
             $this->redirect('/activos?err='.urlencode('Motivo no válido.'));
         (new IngresoTaxi())->actualizarDatos($id,[
             'placa' => $this->post('placa'),
-            'color' => $this->post('color') ? ucwords(strtolower($this->post('color'))) : null,
-            'nombre_conductor' => $this->post('nombre_conductor') ? ucwords(strtolower($this->post('nombre_conductor'))) : null,
+            'color' => $this->nombrePropio($this->post('color')) ?: null,
+            'nombre_conductor' => $this->nombrePropio($this->post('nombre_conductor')) ?: null,
             'cedula' => $this->post('cedula'),
-            'empresa' => $this->post('empresa') ? ucwords(strtolower($this->post('empresa'))) : null,
+            'empresa' => $this->nombrePropio($this->post('empresa')) ?: null,
             'motivo' => $this->post('motivo'),
             'observaciones' => $this->post('observaciones'),
         ]);

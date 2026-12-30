@@ -187,11 +187,6 @@ $extraJs = '<script src="' . APP_URL . '/assets/js/autocomplete.js"></script>';
 <?php endif; ?>
   <script>
     const CASAS = <?= json_encode(array_map(fn($c) => ['numero' => $c['numero'], 'propietario' => $c['propietario'] ?? ''], $casas)) ?>;
-    function capitalizar(input) {
-      input.value = input.value
-        .toLowerCase()
-        .replace(/\b\w/g, letra => letra.toUpperCase());
-    }
     function toggleManual(prefix) {
       const box = document.getElementById(prefix + '-manual');
       const fields = document.getElementById(prefix + '-manual-fields');

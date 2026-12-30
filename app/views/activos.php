@@ -109,9 +109,6 @@
 </div>
 
 <script>
-function capitalizar(input) {
-  input.value = input.value.toLowerCase().replace(/\b\w/g, letra => letra.toUpperCase());
-}
 function abrirEditarTaxi(d){
   document.getElementById('et-id').value=d.id;
   document.getElementById('et-placa').value=d.placa||'';

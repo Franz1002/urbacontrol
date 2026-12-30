@@ -54,6 +54,15 @@ class Controller {
         return trim(htmlspecialchars($v, ENT_QUOTES, 'UTF-8'));
     }
 
+    // Primera letra de cada palabra en mayúscula, respetando tildes y ñ
+    protected function nombrePropio(string $v): string {
+        return preg_replace_callback(
+            '/(^|[^\p{L}\p{N}])(\p{L})/u',
+            fn($m) => $m[1] . mb_strtoupper($m[2], 'UTF-8'),
+            mb_strtolower($v, 'UTF-8')
+        ) ?? $v;
+    }
+
     protected function post(string $key, string $default = ''): string {
         return $this->clean($_POST[$key] ?? $default);
     }

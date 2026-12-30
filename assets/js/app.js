@@ -22,6 +22,10 @@ async function apiFetch(url,method='GET',body=null){
   const r=await fetch(url,opts);return r.json();
 }
 function showSpinner(tbodyId,cols){const tb=document.getElementById(tbodyId);if(tb)tb.innerHTML=`<tr class="loading-row"><td colspan="${cols}"><div class="spin"></div></td></tr>`;}
+// Primera letra de cada palabra en mayúscula, respetando tildes y ñ
+function capitalizar(input){
+  input.value=input.value.toLowerCase().replace(/(^|[^\p{L}\p{N}])(\p{L})/gu,(_,a,b)=>a+b.toUpperCase());
+}
 function openModal(id){document.getElementById(id).style.display='flex';}
 function closeModal(id){document.getElementById(id).style.display='none';}
 function applyThemeIcon(){

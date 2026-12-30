@@ -12,14 +12,14 @@ class ViviendasController extends Controller {
         if(!$numero) $this->redirect('/viviendas?err='.urlencode('Número de casa obligatorio.'));
         $m=new Vivienda();
         if($m->existe($numero)) $this->redirect('/viviendas?err='.urlencode("Casa '$numero' ya existe."));
-        $m->create($numero,$this->post('propietario'),$this->post('telefono'));
+        $m->create($numero,$this->nombrePropio($this->post('propietario')),$this->post('telefono'));
         $this->redirect('/viviendas?ok='.urlencode('Vivienda agregada ✓'));
     }
     public function editar(): void {
         Auth::requireAdmin();
         $id=(int)($_POST['id']??0);
         if(!$id) $this->redirect('/viviendas?err='.urlencode('ID inválido.'));
-        (new Vivienda())->update($id,$this->post('propietario'),$this->post('telefono'));
+        (new Vivienda())->update($id,$this->nombrePropio($this->post('propietario')),$this->post('telefono'));
         $this->redirect('/viviendas?ok='.urlencode('Vivienda actualizada ✓'));
     }
     public function eliminar(): void {
