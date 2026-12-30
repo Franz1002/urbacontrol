@@ -54,11 +54,11 @@ function rRender() {
     <td class="mono muted tsm">${start + i + 1}</td>
     <td class="mono tsm">${fmtFull(r.hora_ingreso)}</td>
     <td>${tipoBadge(r.tipo)}</td>
-    <td><strong>${r.casa}</strong></td>
-    <td>${r.nombre}</td>
-    <td class="mono tsm">${r.ci || '—'}</td>
-    <td class="mono tsm">${r.placa || '—'}</td>
-    <td class="tsm">${motLabel(r.motivo, r.tipo)}</td>
+    <td><strong>${esc(r.casa)}</strong></td>
+    <td>${esc(r.nombre||'—')}</td>
+    <td class="mono tsm">${esc(r.ci || '—')}</td>
+    <td class="mono tsm">${esc(r.placa || '—')}</td>
+    <td class="tsm">${esc(motLabel(r.motivo, r.tipo))}</td>
     <td class="mono tsm">${r.hora_salida ? fmtFull(r.hora_salida) : '<span style="color:var(--green)">Dentro</span>'}</td>
     <td>${estadoBadge(r.activo)}</td>
   </tr>`).join('');

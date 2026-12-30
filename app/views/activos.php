@@ -1,4 +1,4 @@
-<?php $pageTitle='Dentro Ahora — '.APP_NAME; $pageSlug='activos'; $extraJs='<script src="'.APP_URL.'/assets/js/autocomplete.js"></script>'; ?>
+<?php $pageTitle='Dentro Ahora — '.APP_NAME; $pageSlug='activos'; $extraJs='<script src="'.APP_URL.'/assets/js/autocomplete.js?v=2"></script>'; ?>
 <div class="ph"><h1>Dentro ahora <span class="live-dot" style="margin-left:8px"></span></h1><p>Sin salida registrada</p></div>
 <?php if(!empty($success)): ?><div class="alert al-ok">✓ <?= htmlspecialchars($success) ?></div><?php endif; ?>
 <?php if(!empty($error)):   ?><div class="alert al-err">⚠ <?= htmlspecialchars($error) ?></div><?php endif; ?>
@@ -27,7 +27,7 @@
           <td class="muted tsm"><?= htmlspecialchars($r['guardia']??'—') ?></td>
           <td style="display:flex;gap:6px;flex-wrap:wrap">
             <?php if($esTaxi): ?>
-            <button type="button" class="btn btn-sm" onclick='abrirEditarTaxi(<?= json_encode([
+            <button type="button" class="btn btn-sm" onclick='abrirEditarTaxi(<?= $this->js([
               "id"=>$r["id"],"placa"=>$r["placa"],"color"=>$r["color"]??"","nombre"=>$r["nombre"],
               "ci"=>$r["ci"],"empresa"=>$r["empresa"]??"","motivo"=>$r["motivo"],"observaciones"=>$r["observaciones"]??""
             ]) ?>)'>✎ Completar</button>

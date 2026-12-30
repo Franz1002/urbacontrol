@@ -9,7 +9,7 @@ function acPlacaInput(prefix,val){
     if(!r.success||!r.data.length){acClose(dropId);return;}
     acTaxiData[prefix]=r.data;acTaxiIdx[prefix]=-1;
     const dd=document.getElementById(dropId);
-    dd.innerHTML=r.data.map((d,i)=>`<div class="ac-item" onclick="fillTaxi('${prefix}',${i})" onmouseover="acTaxiIdx['${prefix}']=${i};acHl('${dropId}',${i})"><span class="ac-main">${d.placa}</span><span class="ac-sub">${d.nombre_conductor} · CI: ${d.cedula} · ${d.color}</span></div>`).join('');
+    dd.innerHTML=r.data.map((d,i)=>`<div class="ac-item" onclick="fillTaxi('${prefix}',${i})" onmouseover="acTaxiIdx['${prefix}']=${i};acHl('${dropId}',${i})"><span class="ac-main">${esc(d.placa)}</span><span class="ac-sub">${esc(d.nombre_conductor)} · CI: ${esc(d.cedula)} · ${esc(d.color)}</span></div>`).join('');
     dd.classList.add('open');
   },280);
 }
@@ -39,7 +39,7 @@ function acPieInput(tipo,val){
     if(!r.success||!r.data.length){acClose(dropId);return;}
     acPieData[tipo]=r.data;acPieIdx[tipo]=-1;
     const dd=document.getElementById(dropId);
-    dd.innerHTML=acPieData[tipo].map((d,i)=>`<div class="ac-item" onclick="fillPie(${i},'${tipo}')" onmouseover="acPieIdx['${tipo}']=${i};acHl('${dropId}',${i})"><span class="ac-main">${d.nombre}</span><span class="ac-sub">CI: ${d.cedula||'—'} · ${d.motivo_visita||''}</span></div>`).join('');
+    dd.innerHTML=acPieData[tipo].map((d,i)=>`<div class="ac-item" onclick="fillPie(${i},'${tipo}')" onmouseover="acPieIdx['${tipo}']=${i};acHl('${dropId}',${i})"><span class="ac-main">${esc(d.nombre)}</span><span class="ac-sub">CI: ${esc(d.cedula||'—')} · ${esc(d.motivo_visita)}</span></div>`).join('');
     dd.classList.add('open');
   },280);
 }
@@ -76,7 +76,7 @@ function acCasaInput(prefix,val){
   if(!matches.length){acClose(dropId);return;}
   acCasaData=matches;acCasaIdx[prefix]=-1;
   const dd=document.getElementById(dropId);
-  dd.innerHTML=matches.map((c,i)=>`<div class="ac-item" onclick="selCasa('${prefix}',${i})" onmouseover="acCasaIdx['${prefix}']=${i};acHl('${dropId}',${i})"><span class="ac-main">${c.numero}</span><span class="ac-sub">${c.propietario||'Sin propietario asignado'}</span></div>`).join('');
+  dd.innerHTML=matches.map((c,i)=>`<div class="ac-item" onclick="selCasa('${prefix}',${i})" onmouseover="acCasaIdx['${prefix}']=${i};acHl('${dropId}',${i})"><span class="ac-main">${esc(c.numero)}</span><span class="ac-sub">${esc(c.propietario||'Sin propietario asignado')}</span></div>`).join('');
   dd.classList.add('open');
 }
 function selCasa(prefix,i){
@@ -105,7 +105,7 @@ function acEmpresaInput(prefix,val){
     if(!r.success||!r.data.length){acClose(dropId);return;}
     acEmpData[prefix]=r.data;acEmpIdx[prefix]=-1;
     const dd=document.getElementById(dropId);
-    dd.innerHTML=r.data.map((d,i)=>`<div class="ac-item" onclick="fillEmpresa('${prefix}',${i})" onmouseover="acEmpIdx['${prefix}']=${i};acHl('${dropId}',${i})"><span class="ac-main">${d.empresa}</span></div>`).join('');
+    dd.innerHTML=r.data.map((d,i)=>`<div class="ac-item" onclick="fillEmpresa('${prefix}',${i})" onmouseover="acEmpIdx['${prefix}']=${i};acHl('${dropId}',${i})"><span class="ac-main">${esc(d.empresa)}</span></div>`).join('');
     dd.classList.add('open');
   },250);
 }

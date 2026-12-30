@@ -4,7 +4,7 @@ $extraJs='
 <script src="'.APP_URL.'/assets/js/xlsx.full.min.js"></script>
 <script src="'.APP_URL.'/assets/js/jspdf.umd.min.js"></script>
 <script src="'.APP_URL.'/assets/js/jspdf.plugin.autotable.min.js"></script>
-<script src="'.APP_URL.'/assets/js/reportes.js?v=2"></script>
+<script src="'.APP_URL.'/assets/js/reportes.js?v=3"></script>
 <script>document.addEventListener("DOMContentLoaded",rInit);</script>
 ';
 ?>
@@ -27,7 +27,7 @@ $extraJs='
         <select id="r-casa" onchange="rBuscar()">
           <option value="">Todas las casas</option>
           <?php foreach($casas as $c): ?>
-            <option value="<?= $c['numero'] ?>"><?= htmlspecialchars($c['numero']) ?> — <?= htmlspecialchars($c['propietario']??'') ?></option>
+            <option value="<?= htmlspecialchars($c['numero']) ?>"><?= htmlspecialchars($c['numero']) ?> — <?= htmlspecialchars($c['propietario']??'') ?></option>
           <?php endforeach; ?>
         </select>
       </div>

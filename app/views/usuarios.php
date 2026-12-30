@@ -116,11 +116,11 @@ $cuId = Auth::user()['id']; ?>
               <td>
                 <div style="display:flex;gap:5px;flex-wrap:wrap">
                   <button class="btn btn-sm btn-amber"
-                    onclick="openEditUsr(<?= $u['id'] ?>,'<?= htmlspecialchars($u['nombre'], ENT_QUOTES) ?>','<?= $u['rol'] ?>')">
+                    onclick="openEditUsr(<?= $u['id'] ?>,<?= $this->js($u['nombre']) ?>,'<?= $u['rol'] ?>')">
                     ✎ Editar
                   </button>
                   <button class="btn btn-sm"
-                    onclick="openPassModal(<?= $u['id'] ?>,'<?= htmlspecialchars($u['nombre'], ENT_QUOTES) ?>')">
+                    onclick="openPassModal(<?= $u['id'] ?>,<?= $this->js($u['nombre']) ?>)">
                     🔑 Contraseña
                   </button>
                   <?php if ($u['id'] !== $cuId): ?>
@@ -132,7 +132,7 @@ $cuId = Auth::user()['id']; ?>
                       style="display:inline">
                       <input type="hidden" name="id" value="<?= $u['id'] ?>">
                       <button type="button" class="btn btn-red btn-sm"
-                        onclick="if(confirm('¿Eliminar al usuario <?= htmlspecialchars($u['nombre'], ENT_QUOTES) ?>?'))document.getElementById('dusr<?= $u['id'] ?>').submit()">
+                        onclick="if(confirm(<?= $this->js('¿Eliminar al usuario ' . $u['nombre'] . '?') ?>))document.getElementById('dusr<?= $u['id'] ?>').submit()">
                         ✕ Eliminar
                       </button>
                     </form>

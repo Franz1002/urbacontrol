@@ -51,7 +51,13 @@ class Controller {
     }
 
     protected function clean(string $v): string {
-        return trim(htmlspecialchars($v, ENT_QUOTES, 'UTF-8'));
+        // Se guarda el texto tal cual; se escapa al mostrarlo (htmlspecialchars / js() / esc())
+        return trim($v);
+    }
+
+    // Valor listo para usarse como argumento JS dentro de un atributo HTML (onclick="...")
+    protected function js(mixed $v): string {
+        return htmlspecialchars(json_encode($v, JSON_UNESCAPED_UNICODE), ENT_QUOTES, 'UTF-8');
     }
 
     // Primera letra de cada palabra en mayúscula, respetando tildes y ñ

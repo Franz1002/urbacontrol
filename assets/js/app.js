@@ -5,6 +5,8 @@ function startClock(){
   const tick=()=>el.textContent=new Date().toLocaleTimeString('es-BO',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
   tick();setInterval(tick,1000);
 }
+// Escapa texto antes de insertarlo con innerHTML
+function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[c]));}
 function fmt(d){if(!d)return'—';return new Date(d).toLocaleTimeString('es-BO',{hour:'2-digit',minute:'2-digit'});}
 function fmtFull(d){if(!d)return'—';return new Date(d).toLocaleDateString('es-BO',{day:'2-digit',month:'2-digit',year:'numeric'})+' '+fmt(d);}
 function hintOtro(sel,prefix){

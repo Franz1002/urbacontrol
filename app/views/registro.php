@@ -1,7 +1,7 @@
 <?php
 $pageTitle = 'Registrar — ' . APP_NAME;
 $pageSlug = 'registro';
-$extraJs = '<script src="' . APP_URL . '/assets/js/autocomplete.js"></script>';
+$extraJs = '<script src="' . APP_URL . '/assets/js/autocomplete.js?v=2"></script>';
 ?>
 <div class="ph">
   <h1>Registrar ingreso</h1>
@@ -186,7 +186,7 @@ $extraJs = '<script src="' . APP_URL . '/assets/js/autocomplete.js"></script>';
 
 <?php endif; ?>
   <script>
-    const CASAS = <?= json_encode(array_map(fn($c) => ['numero' => $c['numero'], 'propietario' => $c['propietario'] ?? ''], $casas)) ?>;
+    const CASAS = <?= json_encode(array_map(fn($c) => ['numero' => $c['numero'], 'propietario' => $c['propietario'] ?? ''], $casas), JSON_HEX_TAG) ?>;
     function toggleManual(prefix) {
       const box = document.getElementById(prefix + '-manual');
       const fields = document.getElementById(prefix + '-manual-fields');

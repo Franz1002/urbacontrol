@@ -13,7 +13,7 @@ $pageSlug = 'buscar'; ?>
           <select name="casa">
             <option value="">Todas las casas</option>
             <?php foreach ($casas as $c): ?>
-              <option value="<?= $c['numero'] ?>" <?= $f['casa'] === $c['numero'] ? 'selected' : '' ?>>
+              <option value="<?= htmlspecialchars($c['numero']) ?>" <?= $f['casa'] === $c['numero'] ? 'selected' : '' ?>>
                 <?= htmlspecialchars($c['numero']) ?> — <?= htmlspecialchars($c['propietario'] ?? '') ?>
               </option>
             <?php endforeach; ?>

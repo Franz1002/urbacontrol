@@ -8,7 +8,7 @@
       <div class="g3" style="margin-bottom:12px">
         <div class="field"><label>Casa</label>
           <select name="casa"><option value="">Todas</option>
-            <?php foreach($casas as $c): ?><option value="<?= $c['numero'] ?>" <?= $f['casa']===$c['numero']?'selected':'' ?>><?= htmlspecialchars($c['numero']) ?> — <?= htmlspecialchars($c['propietario']??'') ?></option><?php endforeach; ?>
+            <?php foreach($casas as $c): ?><option value="<?= htmlspecialchars($c['numero']) ?>" <?= $f['casa']===$c['numero']?'selected':'' ?>><?= htmlspecialchars($c['numero']) ?> — <?= htmlspecialchars($c['propietario']??'') ?></option><?php endforeach; ?>
           </select>
         </div>
         <div class="field"><label>Nombre</label><input name="nombre" placeholder="Buscar..." value="<?= htmlspecialchars($f['nombre']) ?>"></div>

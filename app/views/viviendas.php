@@ -102,13 +102,13 @@ $pageSlug = 'viviendas'; ?>
                 <td>
                   <div style="display:flex;gap:6px">
                     <button class="btn btn-sm btn-amber"
-                      onclick="openEditViv(<?= $v['id'] ?>,'<?= htmlspecialchars($v['numero'], ENT_QUOTES) ?>','<?= htmlspecialchars($v['propietario'] ?? '', ENT_QUOTES) ?>','<?= htmlspecialchars($v['telefono'] ?? '', ENT_QUOTES) ?>')">
+                      onclick="openEditViv(<?= $v['id'] ?>,<?= $this->js($v['numero']) ?>,<?= $this->js($v['propietario'] ?? '') ?>,<?= $this->js($v['telefono'] ?? '') ?>)">
                       ✎ Editar
                     </button>
                     <form method="POST" action="<?= APP_URL ?>/viviendas/eliminar" id="dviv<?= $v['id'] ?>">
                       <input type="hidden" name="id" value="<?= $v['id'] ?>">
                       <button type="button" class="btn btn-red btn-sm"
-                        onclick="if(confirm('¿Eliminar casa <?= htmlspecialchars($v['numero'], ENT_QUOTES) ?>?'))document.getElementById('dviv<?= $v['id'] ?>').submit()">
+                        onclick="if(confirm(<?= $this->js('¿Eliminar casa ' . $v['numero'] . '?') ?>))document.getElementById('dviv<?= $v['id'] ?>').submit()">
                         ✕ Eliminar
                       </button>
                     </form>
