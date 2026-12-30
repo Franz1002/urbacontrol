@@ -76,7 +76,7 @@ $pageSlug = 'buscar'; ?>
               </tr>
               <?php else: foreach ($registros as $r):
                 $esTaxi = $r['tipo'] === 'taxi';
-                $motivo = $esTaxi ? ($r['motivo'] === 'dejar_pasajero' ? 'Dejar pasajero' : 'Recoger pasajero') : ($r['motivo'] ?? '—');
+                $motivo = $esTaxi ? IngresoTaxi::motivoLabel($r['motivo']) : ($r['motivo'] ?: '—');
               ?>
                 <tr>
                   <td class="mono tsm"><?= date('d/m/Y H:i', strtotime($r['hora_ingreso'])) ?></td>

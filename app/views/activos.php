@@ -13,8 +13,7 @@
         $esTaxi=$r['tipo']==='taxi';
         $mins=(int)floor((time()-strtotime($r['hora_ingreso']))/60);
         $tStr=$mins<60?"{$mins}m":floor($mins/60).'h '.($mins%60).'m';
-        $motivoMap=['dejar_pasajero'=>'Dejar pasajero','recoger_pasajero'=>'Recoger pasajero','moto_delivery'=>'Moto delivery','auto_delivery'=>'Auto delivery','repartidor_pedido'=>'Repartidor de pedido','entrega_encomienda'=>'Entrega de encomienda'];
-        $motivo=$esTaxi?($motivoMap[$r['motivo']]??'—'):($r['motivo']??'—');
+        $motivo=$esTaxi?IngresoTaxi::motivoLabel($r['motivo']):($r['motivo']?:'—');
         $incompleto=$esTaxi&&(empty($r['placa'])||empty($r['nombre'])||empty($r['ci'])||empty($r['motivo']));
       ?>
         <tr>

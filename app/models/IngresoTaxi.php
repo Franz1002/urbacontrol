@@ -1,5 +1,17 @@
 <?php
 class IngresoTaxi extends Model {
+    public const MOTIVOS = [
+        'dejar_pasajero'     => 'Dejar pasajero',
+        'recoger_pasajero'   => 'Recoger pasajero',
+        'moto_delivery'      => 'Moto delivery',
+        'auto_delivery'      => 'Auto delivery',
+        'repartidor_pedido'  => 'Repartidor de pedido',
+        'entrega_encomienda' => 'Entrega de encomienda',
+        'otro'               => 'Otro',
+    ];
+    public static function motivoLabel(?string $motivo): string {
+        return self::MOTIVOS[$motivo ?? ''] ?? '—';
+    }
     public function create(array $d, int $uid): int {
         $horaIngreso = $d['hora_ingreso'] ?? date('Y-m-d H:i:s');
         $horaSalida  = $d['hora_salida'] ?? null;

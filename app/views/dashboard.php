@@ -15,7 +15,7 @@
         <tr><td colspan="8"><div class="empty"><div class="empty-i">📋</div><div class="empty-t">Sin registros hoy</div></div></td></tr>
       <?php else: foreach($ultimos as $r):
         $esTaxi=$r['tipo']==='taxi';
-        $motivo=$esTaxi?($r['motivo']==='dejar_pasajero'?'Dejar pasajero':'Recoger pasajero'):($r['motivo']??'—');
+        $motivo=$esTaxi?IngresoTaxi::motivoLabel($r['motivo']):($r['motivo']?:'—');
         $activo=$r['activo']==1;
       ?>
         <tr>

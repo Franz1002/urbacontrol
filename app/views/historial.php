@@ -34,7 +34,7 @@
         <tr><td colspan="11"><div class="empty"><div class="empty-i">🔍</div><div class="empty-t">Sin resultados</div></div></td></tr>
       <?php else: foreach($registros as $r):
         $esTaxi=$r['tipo']==='taxi'; $activo=$r['activo']==1;
-        $motivo=$esTaxi?($r['motivo']==='dejar_pasajero'?'Dejar pasajero':'Recoger pasajero'):($r['motivo']??'—');
+        $motivo=$esTaxi?IngresoTaxi::motivoLabel($r['motivo']):($r['motivo']?:'—');
       ?>
         <tr>
           <td class="mono tsm"><?= date('d/m/Y H:i',strtotime($r['hora_ingreso'])) ?></td>
